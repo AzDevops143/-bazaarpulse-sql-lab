@@ -7,6 +7,24 @@
     "order_amount_mismatches": 0,
     "ticket_customer_mismatches": 0,
     "seed_sql_row_count_match": true,
+    "verified_pwd_hash_prefixes": {
+      "CUST-00001": "9c49f2472446",
+      "CUST-00002": "c5854ff78fce",
+      "CUST-00003": "043bd4bb40da",
+      "CUST-00004": "f47740f144b5",
+      "CUST-00025": "84ad6b567e24"
+    },
+    "pol_010_inactive_rule_fires": 217,
+    "pol_007_join_fanout": {
+      "join_rows": 200,
+      "distinct_reviews": 152,
+      "distinct_tickets": 148,
+      "damaged_item": {
+        "join_rows": 54,
+        "distinct_reviews": 51,
+        "distinct_tickets": 49
+      }
+    },
     "hygiene_check": {
       "checked_files": 12,
       "forbidden_term_hits": []

@@ -37,7 +37,7 @@ ORDER BY city ASC, loyalty_tier ASC;
 SELECT ticket_id, order_id, channel, ticket_status, customer_message
 FROM helpdesk_tickets
 WHERE customer_message LIKE '%UPI%'
-ORDER BY created_at DESC;
+ORDER BY created_at DESC, ticket_id DESC;
 
 
 -- =====================================================================
@@ -54,7 +54,7 @@ SELECT
     customer_message
 FROM helpdesk_tickets
 WHERE ticket_status = 'OPEN'
-ORDER BY created_at DESC
+ORDER BY created_at DESC, ticket_id DESC
 LIMIT 10;
 
 -- LAB 2: Order counts by payment_method, ranked most-used first (+ total INR)
@@ -93,7 +93,7 @@ SELECT
     reviewed_at
 FROM ticket_qa_reviews
 WHERE triggered_rule_id = 'POL-007'
-ORDER BY reviewed_at DESC;
+ORDER BY reviewed_at DESC, review_id DESC;
 
 -- LAB 5 (Part B): Total count of POL-007 review events
 SELECT COUNT(*) AS pol_007_review_count

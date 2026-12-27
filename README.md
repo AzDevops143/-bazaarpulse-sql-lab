@@ -6,7 +6,7 @@
 ![Rows 31,012](https://img.shields.io/badge/Rows-31%2C012-2563EB?style=flat-square)
 ![Synthetic Data](https://img.shields.io/badge/Data-100%25%20Synthetic-16A34A?style=flat-square)
 
-A **100% original, deterministic, MySQL 8 + CSV SQL practice repository** modeling an Indian D2C marketplace and its customer-support operations (**31,012 rows** across 7 normalized relational tables).
+A **MySQL 8 + CSV SQL practice repository** with a synthetic Indian D2C marketplace and customer-support dataset (**31,012 rows** across 7 normalized relational tables).
 
 Built for practicing real-world SQL foundations — relational keys, `NULL` semantics, filtering, `DISTINCT`, `LIKE`, grouping, `HAVING`, grain checks with `COUNT(DISTINCT ...)`, and evidence audits — without bloated imports or proprietary data.
 
@@ -32,7 +32,7 @@ Built for practicing real-world SQL foundations — relational keys, `NULL` sema
 │   └── 04_solutions.sql         # 4 practice queries + verified solutions (Labs 1-6)
 ├── scripts/
 │   ├── generate_data.py         # Reproducible stdlib-only generator (seed: 20261227)
-│   └── verify_queries.py        # Integrity + originality checks & JSON snapshot
+│   └── verify_queries.py        # Schema, seed-consistency & query verification script
 ├── docs/
 │   ├── SCHEMA.md                # Data dictionary & Mermaid ER diagram
 │   └── verified_results.json    # Exact verified counts & query outputs
@@ -46,12 +46,24 @@ Built for practicing real-world SQL foundations — relational keys, `NULL` sema
 ### Option A — One-Shot SQL Import (Recommended)
 1. Open **MySQL Workbench** and connect to your local **MySQL 8** server.
 2. Open and execute [`sql/01_schema.sql`](sql/01_schema.sql) to create `bazaarpulse_lab` and all 7 tables.
-3. Open and execute [`sql/02_seed_data.sql`](sql/02_seed_data.sql) (batched 200-row `INSERT`s — imports in a few seconds).
+3. Run [`sql/02_seed_data.sql`](sql/02_seed_data.sql) using **File → Run SQL Script…** (recommended for the **3.31 MB** batched `INSERT` script — avoids Workbench editor lag and imports in a few seconds).
 4. Open [`sql/03_challenge_queries.sql`](sql/03_challenge_queries.sql) and solve Labs 1–6 before checking [`sql/04_solutions.sql`](sql/04_solutions.sql).
 
 ### Option B — Fast CSV Load (`LOAD DATA LOCAL INFILE`)
 1. Execute [`sql/01_schema.sql`](sql/01_schema.sql).
-2. In [`sql/02_load_csv_mysql.sql`](sql/02_load_csv_mysql.sql), replace `<PATH_TO_REPO>` with your absolute path to this folder and run it (ensure `local_infile` is enabled if prompted).
+2. In [`sql/02_load_csv_mysql.sql`](sql/02_load_csv_mysql.sql), replace `<PATH_TO_REPO>` with your absolute path using **forward slashes** (`/`, even on Windows — e.g. `D:/NLP/bazaarpulse-sql-lab`). All 7 CSVs use CRLF (`\r\n`) line endings, already configured in the script.
+3. If MySQL blocks `local_infile`, run `SET GLOBAL local_infile = 1;` and add `OPT_LOCAL_INFILE=1` in Workbench (**Connection → Advanced → Others**).
+
+### MySQL Workbench Troubleshooting
+
+| Error / Symptom | Likely Cause | Fix |
+|---|---|---|
+| **Error 1046** (*No database selected*) | Active schema not chosen | Run `USE bazaarpulse_lab;` at the top of your tab (or double-click `bazaarpulse_lab` in the Schemas panel). |
+| **Error 1055** (*Incompatible with `ONLY_FULL_GROUP_BY`*) | Non-aggregated column missing from `GROUP BY` | Add every non-aggregated `SELECT` column to `GROUP BY` (unless functionally dependent on a primary/unique key). |
+| **Error 1146** (*Table doesn't exist*) | Running queries before schema/seed scripts | Execute `sql/01_schema.sql` first, then `sql/02_seed_data.sql`. |
+| **Error 1064** (*SQL syntax error*) | Missing semicolon, typo, or smart quotes | Check the statement right above the highlighted line and replace curly quotes with straight `'...'`. |
+| **Error 3948 / 2068** (`local_infile` disabled) | Server or client blocks `LOAD DATA LOCAL INFILE` | Server: `SET GLOBAL local_infile = 1;`. Client: add `OPT_LOCAL_INFILE=1` in Workbench (**Connection → Advanced → Others**) or use `mysql --local-infile=1`. |
+| **Editor freezes on `02_seed_data.sql`** | Opening a 3.31 MB file inside the SQL editor | Use **File → Run SQL Script…** instead of pasting or opening it as a query tab. |
 
 ### Quick Sanity Check
 ```sql
@@ -105,4 +117,4 @@ See [`docs/SCHEMA.md`](docs/SCHEMA.md) for the full Mermaid ER diagram, table gr
 
 ## Credits & Synthetic Data Notice
 
-All customer names, emails, phone numbers, SHA-256 dummy password hashes, orders, support messages, defect logs, and QA review events in **BazaarPulse Support Lab** are **100% synthetically generated** via [`scripts/generate_data.py`](scripts/generate_data.py) (fixed seed `20261227`). No real customer records or proprietary classroom datasets are used. The multi-table retail-operations domain is inspired by public e-commerce benchmarks such as Olist.
+All customer names, emails, phone numbers, SHA-256 dummy password hashes, orders, support messages, defect logs, and QA review events in **BazaarPulse Support Lab** are synthetically generated via [`scripts/generate_data.py`](scripts/generate_data.py) (fixed seed `20261227`). No real customer records are included. The multi-table retail-operations domain is inspired by public e-commerce benchmarks such as Olist.

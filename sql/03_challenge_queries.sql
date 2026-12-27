@@ -14,7 +14,8 @@ USE bazaarpulse_lab;
 --   Return: ticket_id, order_id, channel, priority, created_at,
 --           customer_message.
 -- Hint:
---   Filter on ticket_status, sort newest-first on created_at, cap at 10.
+--   Filter on ticket_status, sort newest-first on created_at with a
+--   deterministic tie-breaker (, ticket_id DESC), and cap at 10.
 -- ---------------------------------------------------------------------
 -- Write your query below:
 
@@ -67,7 +68,8 @@ USE bazaarpulse_lab;
 --   Part B: Write a companion query returning the total number of
 --           POL-007 review events.
 -- Hint:
---   Double-check the string literal 'POL-007' and ORDER BY reviewed_at DESC.
+--   Double-check the string literal 'POL-007' and ORDER BY reviewed_at DESC,
+--   review_id DESC for deterministic tie-breaking.
 -- ---------------------------------------------------------------------
 -- Write your queries below:
 

@@ -247,7 +247,7 @@ def main() -> None:
         SELECT ticket_id, order_id, channel, ticket_status, customer_message
         FROM helpdesk_tickets
         WHERE customer_message LIKE '%UPI%'
-        ORDER BY created_at DESC
+        ORDER BY created_at DESC, ticket_id DESC
         LIMIT 5
     """)
 
@@ -284,7 +284,7 @@ def main() -> None:
         SELECT ticket_id, order_id, channel, priority, created_at, customer_message
         FROM helpdesk_tickets
         WHERE ticket_status = 'OPEN'
-        ORDER BY created_at DESC
+        ORDER BY created_at DESC, ticket_id DESC
         LIMIT 10
     """)
     lab2 = fetch_dicts(conn, """
@@ -318,8 +318,70 @@ def main() -> None:
         SELECT review_id, ticket_id, decision, reviewed_at
         FROM ticket_qa_reviews
         WHERE triggered_rule_id = 'POL-007'
-        ORDER BY reviewed_at DESC
+        ORDER BY reviewed_at DESC, review_id DESC
     """)
+
+    # Mechanical regression assertions for textbook-cited sample values & fan-out
+    expected_hash_prefixes = {
+        "CUST-00001": "9c49f2472446",
+        "CUST-00002": "c5854ff78fce",
+        "CUST-00003": "043bd4bb40da",
+        "CUST-00004": "f47740f144b5",
+        "CUST-00025": "84ad6b567e24",
+    }
+    actual_hash_prefixes = {}
+    for cid, expected_prefix in expected_hash_prefixes.items():
+        pwd_hash = conn.execute(
+            "SELECT pwd_hash FROM customers WHERE customer_id = ?", (cid,)
+        ).fetchone()[0]
+        assert pwd_hash.startswith(expected_prefix), (
+            f"{cid} pwd_hash mismatch: {pwd_hash[:12]} != {expected_prefix}"
+        )
+        actual_hash_prefixes[cid] = pwd_hash[:12]
+
+    first_five_orders = [
+        r[0]
+        for r in conn.execute(
+            "SELECT order_id FROM shop_orders ORDER BY order_id LIMIT 5"
+        ).fetchall()
+    ]
+    assert first_five_orders == [
+        "ORD-000001", "ORD-000002", "ORD-000003", "ORD-000004", "ORD-000005"
+    ], f"Unexpected first 5 orders: {first_five_orders}"
+
+    assert showcase_oid == "ORD-003254" and len(showcase_tickets) == 4, (
+        f"Expected ORD-003254 with 4 tickets, got {showcase_oid} with {len(showcase_tickets)}"
+    )
+
+    tkt_1651_msg = conn.execute(
+        "SELECT customer_message FROM helpdesk_tickets WHERE ticket_id = 'TKT-001651'"
+    ).fetchone()[0]
+    assert tkt_1651_msg == "Chino trousers waist tag says 32 but fits closer to 36.", (
+        f"Unexpected TKT-001651 message: {tkt_1651_msg!r}"
+    )
+
+    pol010_count = conn.execute(
+        "SELECT COUNT(*) FROM ticket_qa_reviews WHERE triggered_rule_id = 'POL-010'"
+    ).fetchone()[0]
+    assert pol010_count == 217, f"Expected POL-010 count 217, got {pol010_count}"
+
+    pol007_fanout = conn.execute("""
+        SELECT COUNT(*), COUNT(DISTINCT r.review_id), COUNT(DISTINCT r.ticket_id)
+        FROM ticket_qa_reviews r
+        JOIN defect_tags d ON r.ticket_id = d.ticket_id
+        WHERE r.triggered_rule_id = 'POL-007'
+    """).fetchone()
+    assert pol007_fanout == (200, 152, 148), f"Unexpected POL-007 fan-out: {pol007_fanout}"
+
+    pol007_damaged_fanout = conn.execute("""
+        SELECT COUNT(*), COUNT(DISTINCT r.review_id), COUNT(DISTINCT r.ticket_id)
+        FROM ticket_qa_reviews r
+        JOIN defect_tags d ON r.ticket_id = d.ticket_id
+        WHERE r.triggered_rule_id = 'POL-007' AND d.defect_category = 'DAMAGED_ITEM'
+    """).fetchone()
+    assert pol007_damaged_fanout == (54, 51, 49), (
+        f"Unexpected POL-007 DAMAGED_ITEM fan-out: {pol007_damaged_fanout}"
+    )
 
     # Preview of JOIN for Lab 6 explanation (POL-007 + defect_category breakdown)
     lab6_join_preview = fetch_dicts(conn, """
@@ -355,6 +417,18 @@ def main() -> None:
             "order_amount_mismatches": amt_mismatch,
             "ticket_customer_mismatches": cust_mismatch,
             "seed_sql_row_count_match": seed_row_lines == total_rows,
+            "verified_pwd_hash_prefixes": actual_hash_prefixes,
+            "pol_010_inactive_rule_fires": pol010_count,
+            "pol_007_join_fanout": {
+                "join_rows": pol007_fanout[0],
+                "distinct_reviews": pol007_fanout[1],
+                "distinct_tickets": pol007_fanout[2],
+                "damaged_item": {
+                    "join_rows": pol007_damaged_fanout[0],
+                    "distinct_reviews": pol007_damaged_fanout[1],
+                    "distinct_tickets": pol007_damaged_fanout[2],
+                },
+            },
             "hygiene_check": orig,
         },
         "table_row_counts": row_counts,
