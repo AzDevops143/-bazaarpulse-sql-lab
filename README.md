@@ -1,0 +1,102 @@
+# BazaarPulse Support Lab
+
+A **100% original, deterministic, MySQL 8 + CSV SQL practice repository** modeling an Indian D2C marketplace and its customer-support operations (**31,012 rows** across 7 normalized relational tables).
+
+Built for practicing real-world SQL foundations — relational keys, `NULL` semantics, filtering, `DISTINCT`, `LIKE`, grouping, `HAVING`, grain checks with `COUNT(DISTINCT ...)`, and evidence audits — without bloated imports or proprietary data.
+
+---
+
+## Repository Layout
+
+```text
+-bazaarpulse-sql-lab/
+├── data/                        # 7 normalized UTF-8 CSV files (31,012 rows)
+│   ├── customers.csv            #   2,000 rows
+│   ├── shop_orders.csv          #   6,000 rows
+│   ├── order_items.csv          #   9,000 rows
+│   ├── policy_rules.csv         #      12 rows (POL-001 .. POL-012)
+│   ├── helpdesk_tickets.csv     #   4,500 rows
+│   ├── defect_tags.csv          #   6,000 rows
+│   └── ticket_qa_reviews.csv    #   3,500 rows
+├── sql/
+│   ├── 01_schema.sql            # MySQL 8 DDL (PK, FK, UNIQUE, CHECK, indexes)
+│   ├── 02_seed_data.sql         # Batched INSERTs (200 rows/statement, Workbench-safe)
+│   ├── 02_load_csv_mysql.sql    # Fast LOAD DATA LOCAL INFILE alternative
+│   ├── 03_challenge_queries.sql # 6 SQL challenge lab prompts + hints
+│   └── 04_solutions.sql         # 4 practice queries + verified solutions (Labs 1-6)
+├── scripts/
+│   ├── generate_data.py         # Reproducible stdlib-only generator (seed: 20261227)
+│   └── verify_queries.py        # Integrity + originality checks & JSON snapshot
+├── docs/
+│   ├── SCHEMA.md                # Data dictionary & Mermaid ER diagram
+│   └── verified_results.json    # Exact verified counts & query outputs
+└── README.md
+```
+
+---
+
+## Quick Start (MySQL Workbench)
+
+### Option A — One-Shot SQL Import (Recommended)
+1. Open **MySQL Workbench** and connect to your local **MySQL 8** server.
+2. Open and execute [`sql/01_schema.sql`](sql/01_schema.sql) to create `bazaarpulse_lab` and all 7 tables.
+3. Open and execute [`sql/02_seed_data.sql`](sql/02_seed_data.sql) (batched 200-row `INSERT`s — imports in a few seconds).
+4. Open [`sql/03_challenge_queries.sql`](sql/03_challenge_queries.sql) and solve Labs 1–6 before checking [`sql/04_solutions.sql`](sql/04_solutions.sql).
+
+### Option B — Fast CSV Load (`LOAD DATA LOCAL INFILE`)
+1. Execute [`sql/01_schema.sql`](sql/01_schema.sql).
+2. In [`sql/02_load_csv_mysql.sql`](sql/02_load_csv_mysql.sql), replace `<PATH_TO_REPO>` with your absolute path to this folder and run it (ensure `local_infile` is enabled if prompted).
+
+### Quick Sanity Check
+```sql
+USE bazaarpulse_lab;
+SELECT 'customers' AS tbl, COUNT(*) AS rows_cnt FROM customers
+UNION ALL SELECT 'shop_orders',       COUNT(*) FROM shop_orders
+UNION ALL SELECT 'order_items',       COUNT(*) FROM order_items
+UNION ALL SELECT 'policy_rules',      COUNT(*) FROM policy_rules
+UNION ALL SELECT 'helpdesk_tickets',  COUNT(*) FROM helpdesk_tickets
+UNION ALL SELECT 'defect_tags',       COUNT(*) FROM defect_tags
+UNION ALL SELECT 'ticket_qa_reviews', COUNT(*) FROM ticket_qa_reviews;
+```
+
+Expected total: **31,012 rows**.
+
+---
+
+## The 6 SQL Challenge Labs
+
+| Lab | Topic | Core Question |
+|---|---|---|
+| **Lab 1** | Live Queue Triage | Fetch the **10 most recently created `OPEN` helpdesk tickets**. |
+| **Lab 2** | Checkout Mix & Value | Count orders by `payment_method` ranked most-used first (+ total INR). |
+| **Lab 3** | High-Volume Defects | Find `defect_category` values appearing **more than 800 times** in `defect_tags`. |
+| **Lab 4** | QA Reviewer Workload | Per `reviewer_role`, report total reviews, distinct reviewed tickets, and average `handling_minutes`. |
+| **Lab 5** | Policy Rule Audit | Retrieve and count every review event where `triggered_rule_id = 'POL-007'`, newest first (**152** events). |
+| **Lab 6** | Normalization Reasoning | Explain in one crisp sentence why Lab 5 cannot reveal `defect_category` without touching `defect_tags`. |
+
+Full prompts and hints live in [`sql/03_challenge_queries.sql`](sql/03_challenge_queries.sql). Verified MySQL 8 solutions (plus 4 extra practice queries covering `IS NULL`, `COUNT(*)` vs `COUNT(col)` vs `COUNT(DISTINCT col)`, `DISTINCT`, and `LIKE`) live in [`sql/04_solutions.sql`](sql/04_solutions.sql).
+
+---
+
+## Reproducing & Verifying Locally
+
+Requires only Python 3.10+ (standard library, zero third-party packages):
+
+```bash
+python scripts/generate_data.py
+python scripts/verify_queries.py
+```
+
+`verify_queries.py` loads every CSV into an in-memory SQLite database with foreign keys enabled, checks PK/FK/UNIQUE/NOT NULL/CHECK constraints, confirms every `order_amount_inr` matches its `order_items` sum, confirms `sql/02_seed_data.sql` row counts match the CSVs, executes all practice and lab queries, and writes [`docs/verified_results.json`](docs/verified_results.json).
+
+---
+
+## Schema Documentation
+
+See [`docs/SCHEMA.md`](docs/SCHEMA.md) for the full Mermaid ER diagram, table grain definitions, NULL distributions, policy rules table, and secondary index list.
+
+---
+
+## Credits & Synthetic Data Notice
+
+All customer names, emails, phone numbers, SHA-256 dummy password hashes, orders, support messages, defect logs, and QA review events in **BazaarPulse Support Lab** are **100% synthetically generated** via [`scripts/generate_data.py`](scripts/generate_data.py) (fixed seed `20261227`). No real customer records or proprietary classroom datasets are used. The multi-table retail-operations domain is inspired by public e-commerce benchmarks such as Olist.

@@ -1,0 +1,13 @@
+rule_id,rule_name,severity,sla_hours,active_flag
+POL-001,Late Delivery Auto-Credit Check,LOW,48,1
+POL-002,Address Re-Verification Trigger,LOW,36,1
+POL-003,Missing Accessory Photo Verification,MEDIUM,24,1
+POL-004,Size Exchange Inventory Hold,LOW,48,1
+POL-005,Duplicate Charge Reconciliation,HIGH,12,1
+POL-006,Packaging Tamper Evidence Audit,HIGH,16,1
+POL-007,High-Value Damage Auto-Escalation,CRITICAL,4,1
+POL-008,COD Refund Bank Detail Gate,MEDIUM,24,1
+POL-009,Repeat Defect Merchant Penalty,HIGH,8,1
+POL-010,Expired Coupon Adjustment Review,LOW,72,0
+POL-011,Counterfeit Suspicion Quarantine,CRITICAL,6,1
+POL-012,SLA Breach Supervisor Alert,MEDIUM,12,1

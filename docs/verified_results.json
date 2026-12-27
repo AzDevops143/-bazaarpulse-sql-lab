@@ -1,0 +1,732 @@
+{
+  "dataset_name": "BazaarPulse Support Lab",
+  "repo_url": "https://github.com/AzDevops143/-bazaarpulse-sql-lab",
+  "seed": 20261227,
+  "integrity_checks": {
+    "foreign_key_errors": 0,
+    "order_amount_mismatches": 0,
+    "ticket_customer_mismatches": 0,
+    "seed_sql_row_count_match": true,
+    "hygiene_check": {
+      "checked_files": 12,
+      "forbidden_term_hits": []
+    }
+  },
+  "table_row_counts": {
+    "customers": 2000,
+    "shop_orders": 6000,
+    "order_items": 9000,
+    "policy_rules": 12,
+    "helpdesk_tickets": 4500,
+    "defect_tags": 6000,
+    "ticket_qa_reviews": 3500
+  },
+  "total_rows": 31012,
+  "data_profile": {
+    "distinct_orders_with_tickets": 3811,
+    "multi_ticket_orders": 569,
+    "orders_with_null_delivery_date": 1444,
+    "tickets_with_null_resolved_at": 1121,
+    "ticket_status_counts": [
+      {
+        "ticket_status": "RESOLVED",
+        "cnt": 1999
+      },
+      {
+        "ticket_status": "CLOSED",
+        "cnt": 1268
+      },
+      {
+        "ticket_status": "IN_PROGRESS",
+        "cnt": 490
+      },
+      {
+        "ticket_status": "ESCALATED",
+        "cnt": 411
+      },
+      {
+        "ticket_status": "OPEN",
+        "cnt": 332
+      }
+    ],
+    "all_defect_category_counts": [
+      {
+        "defect_category": "LATE_DELIVERY",
+        "tag_count": 1280
+      },
+      {
+        "defect_category": "DAMAGED_ITEM",
+        "tag_count": 1090
+      },
+      {
+        "defect_category": "REFUND_DELAY",
+        "tag_count": 910
+      },
+      {
+        "defect_category": "MISSING_PART",
+        "tag_count": 710
+      },
+      {
+        "defect_category": "WRONG_SIZE",
+        "tag_count": 610
+      },
+      {
+        "defect_category": "BILLING_ERROR",
+        "tag_count": 530
+      },
+      {
+        "defect_category": "PACKAGING_ISSUE",
+        "tag_count": 460
+      },
+      {
+        "defect_category": "QUALITY_MISMATCH",
+        "tag_count": 410
+      }
+    ]
+  },
+  "showcase_multi_ticket_order": {
+    "order": {
+      "order_id": "ORD-003254",
+      "customer_id": "CUST-00718",
+      "full_name": "Gurpreet Saxena",
+      "city": "Pune",
+      "order_status": "DELIVERED",
+      "payment_method": "CREDIT_CARD",
+      "order_amount_inr": 6898.0,
+      "ticket_count": 4
+    },
+    "tickets": [
+      {
+        "ticket_id": "TKT-000244",
+        "channel": "WHATSAPP",
+        "ticket_status": "OPEN",
+        "priority": "MEDIUM",
+        "created_at": "2025-10-02 09:56:00",
+        "customer_message": "Instruction booklet and warranty card were missing from the appliance box.",
+        "defect_categories": "DAMAGED_ITEM, MISSING_PART"
+      },
+      {
+        "ticket_id": "TKT-001561",
+        "channel": "WHATSAPP",
+        "ticket_status": "RESOLVED",
+        "priority": "HIGH",
+        "created_at": "2025-10-03 14:14:00",
+        "customer_message": "Serum bottle leaked inside the pouch and damaged the retail carton.",
+        "defect_categories": "DAMAGED_ITEM"
+      },
+      {
+        "ticket_id": "TKT-001483",
+        "channel": "PHONE",
+        "ticket_status": "ESCALATED",
+        "priority": "LOW",
+        "created_at": "2025-10-05 11:23:00",
+        "customer_message": "Promo code discount applied on cart vanished in the final payment screen.",
+        "defect_categories": "BILLING_ERROR"
+      },
+      {
+        "ticket_id": "TKT-002748",
+        "channel": "APP_CHAT",
+        "ticket_status": "ESCALATED",
+        "priority": "LOW",
+        "created_at": "2025-10-06 09:17:00",
+        "customer_message": "Refund reference ID is invalid when I check with my bank branch.",
+        "defect_categories": "REFUND_DELAY"
+      }
+    ],
+    "other_top_multi_ticket_orders": [
+      {
+        "order_id": "ORD-003098",
+        "customer_id": "CUST-00820",
+        "full_name": "Rashmi Sethi",
+        "city": "Chennai",
+        "order_status": "DELIVERED",
+        "payment_method": "WALLET",
+        "order_amount_inr": 11327.0,
+        "ticket_count": 3
+      },
+      {
+        "order_id": "ORD-001488",
+        "customer_id": "CUST-00708",
+        "full_name": "Vihaan Bedi",
+        "city": "Mumbai",
+        "order_status": "DELIVERED",
+        "payment_method": "WALLET",
+        "order_amount_inr": 11226.0,
+        "ticket_count": 3
+      },
+      {
+        "order_id": "ORD-000620",
+        "customer_id": "CUST-01377",
+        "full_name": "Vivaan Sandhu",
+        "city": "Jaipur",
+        "order_status": "DELIVERED",
+        "payment_method": "UPI",
+        "order_amount_inr": 9296.0,
+        "ticket_count": 3
+      },
+      {
+        "order_id": "ORD-002732",
+        "customer_id": "CUST-01584",
+        "full_name": "Gurpreet Sawant",
+        "city": "Kolkata",
+        "order_status": "DELIVERED",
+        "payment_method": "UPI",
+        "order_amount_inr": 8636.0,
+        "ticket_count": 3
+      }
+    ]
+  },
+  "sample_rows": {
+    "customers": [
+      {
+        "customer_id": "CUST-00001",
+        "full_name": "Kishore Lobo",
+        "email_id": "kishore.lobo.0001@bazaarmail.in",
+        "phone_number": "+91-9026046158",
+        "city": "Kolkata",
+        "signup_date": "2023-08-17",
+        "loyalty_tier": "Gold"
+      },
+      {
+        "customer_id": "CUST-00002",
+        "full_name": "Tanvi Srivastava",
+        "email_id": "tanvi.srivastava.0002@bazaarmail.in",
+        "phone_number": "+91-9163681520",
+        "city": "Ahmedabad",
+        "signup_date": "2024-09-22",
+        "loyalty_tier": "Silver"
+      },
+      {
+        "customer_id": "CUST-00003",
+        "full_name": "Mohan Shetty",
+        "email_id": "mohan.shetty.0003@deshpost.in",
+        "phone_number": "+91-8854744695",
+        "city": "Chennai",
+        "signup_date": "2024-04-14",
+        "loyalty_tier": "Standard"
+      },
+      {
+        "customer_id": "CUST-00004",
+        "full_name": "Gayatri Kapoor",
+        "email_id": "gayatri.kapoor.0004@bazaarmail.in",
+        "phone_number": "+91-9080378779",
+        "city": "Bengaluru",
+        "signup_date": "2023-09-03",
+        "loyalty_tier": "Gold"
+      },
+      {
+        "customer_id": "CUST-00005",
+        "full_name": "Sandhya Gokhale",
+        "email_id": "sandhya.gokhale.0005@maildesk.example",
+        "phone_number": "+91-9055469825",
+        "city": "Mumbai",
+        "signup_date": "2024-12-07",
+        "loyalty_tier": "Silver"
+      }
+    ],
+    "shop_orders": [
+      {
+        "order_id": "ORD-000001",
+        "customer_id": "CUST-00173",
+        "order_date": "2026-02-02",
+        "delivery_date": "2026-02-06",
+        "order_status": "DELIVERED",
+        "payment_method": "UPI",
+        "payment_status": "PAID",
+        "order_amount_inr": 969.0
+      },
+      {
+        "order_id": "ORD-000002",
+        "customer_id": "CUST-01462",
+        "order_date": "2026-03-18",
+        "delivery_date": "2026-03-28",
+        "order_status": "RETURNED",
+        "payment_method": "DEBIT_CARD",
+        "payment_status": "REFUNDED",
+        "order_amount_inr": 3807.0
+      },
+      {
+        "order_id": "ORD-000003",
+        "customer_id": "CUST-00084",
+        "order_date": "2025-08-28",
+        "delivery_date": "2025-09-05",
+        "order_status": "DELIVERED",
+        "payment_method": "UPI",
+        "payment_status": "PAID",
+        "order_amount_inr": 2618.0
+      },
+      {
+        "order_id": "ORD-000004",
+        "customer_id": "CUST-01186",
+        "order_date": "2026-04-06",
+        "delivery_date": "2026-04-16",
+        "order_status": "DELIVERED",
+        "payment_method": "UPI",
+        "payment_status": "PAID",
+        "order_amount_inr": 5847.0
+      },
+      {
+        "order_id": "ORD-000005",
+        "customer_id": "CUST-00246",
+        "order_date": "2024-12-12",
+        "delivery_date": "2024-12-15",
+        "order_status": "DELIVERED",
+        "payment_method": "UPI",
+        "payment_status": "PAID",
+        "order_amount_inr": 1879.0
+      }
+    ],
+    "policy_rules": [
+      {
+        "rule_id": "POL-001",
+        "rule_name": "Late Delivery Auto-Credit Check",
+        "severity": "LOW",
+        "sla_hours": 48,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-002",
+        "rule_name": "Address Re-Verification Trigger",
+        "severity": "LOW",
+        "sla_hours": 36,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-003",
+        "rule_name": "Missing Accessory Photo Verification",
+        "severity": "MEDIUM",
+        "sla_hours": 24,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-004",
+        "rule_name": "Size Exchange Inventory Hold",
+        "severity": "LOW",
+        "sla_hours": 48,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-005",
+        "rule_name": "Duplicate Charge Reconciliation",
+        "severity": "HIGH",
+        "sla_hours": 12,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-006",
+        "rule_name": "Packaging Tamper Evidence Audit",
+        "severity": "HIGH",
+        "sla_hours": 16,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-007",
+        "rule_name": "High-Value Damage Auto-Escalation",
+        "severity": "CRITICAL",
+        "sla_hours": 4,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-008",
+        "rule_name": "COD Refund Bank Detail Gate",
+        "severity": "MEDIUM",
+        "sla_hours": 24,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-009",
+        "rule_name": "Repeat Defect Merchant Penalty",
+        "severity": "HIGH",
+        "sla_hours": 8,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-010",
+        "rule_name": "Expired Coupon Adjustment Review",
+        "severity": "LOW",
+        "sla_hours": 72,
+        "active_flag": 0
+      },
+      {
+        "rule_id": "POL-011",
+        "rule_name": "Counterfeit Suspicion Quarantine",
+        "severity": "CRITICAL",
+        "sla_hours": 6,
+        "active_flag": 1
+      },
+      {
+        "rule_id": "POL-012",
+        "rule_name": "SLA Breach Supervisor Alert",
+        "severity": "MEDIUM",
+        "sla_hours": 12,
+        "active_flag": 1
+      }
+    ]
+  },
+  "chapter3_practice": {
+    "practice1_null_phone_count": 110,
+    "practice1_null_phone_sample": [
+      {
+        "customer_id": "CUST-00025",
+        "full_name": "Gurpreet Singhal",
+        "email_id": "gurpreet.singhal.0025@quickinbox.example",
+        "city": "Mumbai",
+        "loyalty_tier": "Standard"
+      },
+      {
+        "customer_id": "CUST-00079",
+        "full_name": "Balaji Sethi",
+        "email_id": "balaji.sethi.0079@dakmail.in",
+        "city": "Mumbai",
+        "loyalty_tier": "Gold"
+      },
+      {
+        "customer_id": "CUST-00099",
+        "full_name": "Tejas Shah",
+        "email_id": "tejas.shah.0099@maildesk.example",
+        "city": "Ahmedabad",
+        "loyalty_tier": "Standard"
+      },
+      {
+        "customer_id": "CUST-00124",
+        "full_name": "Sakshi Dhillon",
+        "email_id": "sakshi.dhillon.0124@maildesk.example",
+        "city": "Bengaluru",
+        "loyalty_tier": "Standard"
+      },
+      {
+        "customer_id": "CUST-00136",
+        "full_name": "Shruti Patil",
+        "email_id": "shruti.patil.0136@bazaarmail.in",
+        "city": "Hyderabad",
+        "loyalty_tier": "Standard"
+      }
+    ],
+    "practice2_counts_comparison": {
+      "total_review_rows": 3500,
+      "reviews_with_rule": 2369,
+      "distinct_rules_triggered": 12,
+      "distinct_tickets_reviewed": 2750
+    },
+    "practice3_distinct_city_tiers_count": 40,
+    "practice3_distinct_city_tiers_sample": [
+      {
+        "city": "Ahmedabad",
+        "loyalty_tier": "Gold"
+      },
+      {
+        "city": "Ahmedabad",
+        "loyalty_tier": "Platinum"
+      },
+      {
+        "city": "Ahmedabad",
+        "loyalty_tier": "Silver"
+      },
+      {
+        "city": "Ahmedabad",
+        "loyalty_tier": "Standard"
+      },
+      {
+        "city": "Bengaluru",
+        "loyalty_tier": "Gold"
+      },
+      {
+        "city": "Bengaluru",
+        "loyalty_tier": "Platinum"
+      },
+      {
+        "city": "Bengaluru",
+        "loyalty_tier": "Silver"
+      },
+      {
+        "city": "Bengaluru",
+        "loyalty_tier": "Standard"
+      }
+    ],
+    "practice4_like_upi_count": 205,
+    "practice4_like_upi_sample": [
+      {
+        "ticket_id": "TKT-001565",
+        "order_id": "ORD-001758",
+        "channel": "PHONE",
+        "ticket_status": "CLOSED",
+        "customer_message": "Return pickup completed six days ago, but UPI refund is still pending."
+      },
+      {
+        "ticket_id": "TKT-004108",
+        "order_id": "ORD-000701",
+        "channel": "APP_CHAT",
+        "ticket_status": "CLOSED",
+        "customer_message": "UPI debited twice for the same checkout session; please reverse one charge."
+      },
+      {
+        "ticket_id": "TKT-001608",
+        "order_id": "ORD-000214",
+        "channel": "APP_CHAT",
+        "ticket_status": "CLOSED",
+        "customer_message": "Return pickup completed six days ago, but UPI refund is still pending."
+      },
+      {
+        "ticket_id": "TKT-000432",
+        "order_id": "ORD-004141",
+        "channel": "APP_CHAT",
+        "ticket_status": "RESOLVED",
+        "customer_message": "Return pickup completed six days ago, but UPI refund is still pending."
+      },
+      {
+        "ticket_id": "TKT-002062",
+        "order_id": "ORD-001758",
+        "channel": "WHATSAPP",
+        "ticket_status": "RESOLVED",
+        "customer_message": "UPI debited twice for the same checkout session; please reverse one charge."
+      }
+    ]
+  },
+  "labs": {
+    "lab1_top10_open_tickets": [
+      {
+        "ticket_id": "TKT-000284",
+        "order_id": "ORD-003297",
+        "channel": "EMAIL",
+        "priority": "HIGH",
+        "created_at": "2026-12-20 18:32:00",
+        "customer_message": "Expected delivery was yesterday evening, courier marked address incomplete."
+      },
+      {
+        "ticket_id": "TKT-000464",
+        "order_id": "ORD-002632",
+        "channel": "WHATSAPP",
+        "priority": "URGENT",
+        "created_at": "2026-12-20 17:38:00",
+        "customer_message": "Stitching near the collar came loose after a single gentle wash."
+      },
+      {
+        "ticket_id": "TKT-001167",
+        "order_id": "ORD-000332",
+        "channel": "WHATSAPP",
+        "priority": "MEDIUM",
+        "created_at": "2026-12-20 16:46:00",
+        "customer_message": "Refund reference ID is invalid when I check with my bank branch."
+      },
+      {
+        "ticket_id": "TKT-001651",
+        "order_id": "ORD-000284",
+        "channel": "APP_CHAT",
+        "priority": "HIGH",
+        "created_at": "2026-12-20 15:57:00",
+        "customer_message": "Chino trousers waist tag says 32 but fits closer to 36."
+      },
+      {
+        "ticket_id": "TKT-001773",
+        "order_id": "ORD-003492",
+        "channel": "WHATSAPP",
+        "priority": "URGENT",
+        "created_at": "2026-12-20 15:30:00",
+        "customer_message": "Expected delivery was yesterday evening, courier marked address incomplete."
+      },
+      {
+        "ticket_id": "TKT-001815",
+        "order_id": "ORD-000789",
+        "channel": "EMAIL",
+        "priority": "MEDIUM",
+        "created_at": "2026-12-20 14:22:00",
+        "customer_message": "GST invoice shows incorrect billing state and missing business GSTIN."
+      },
+      {
+        "ticket_id": "TKT-002059",
+        "order_id": "ORD-003115",
+        "channel": "EMAIL",
+        "priority": "HIGH",
+        "created_at": "2026-12-20 13:57:00",
+        "customer_message": "Sneakers delivered are UK 9 instead of the UK 7 selected at checkout."
+      },
+      {
+        "ticket_id": "TKT-002069",
+        "order_id": "ORD-002327",
+        "channel": "APP_CHAT",
+        "priority": "MEDIUM",
+        "created_at": "2026-12-20 12:58:00",
+        "customer_message": "Refund reference ID is invalid when I check with my bank branch."
+      },
+      {
+        "ticket_id": "TKT-002222",
+        "order_id": "ORD-001998",
+        "channel": "WHATSAPP",
+        "priority": "HIGH",
+        "created_at": "2026-12-20 12:22:00",
+        "customer_message": "Received the masala box without two inner spice cups."
+      },
+      {
+        "ticket_id": "TKT-002337",
+        "order_id": "ORD-004390",
+        "channel": "APP_CHAT",
+        "priority": "MEDIUM",
+        "created_at": "2026-12-20 11:19:00",
+        "customer_message": "Received speaker with a dented grille and rattling sound when powered on."
+      }
+    ],
+    "lab2_payment_method_counts": [
+      {
+        "payment_method": "UPI",
+        "order_count": 2478,
+        "total_inr": 7497188.0
+      },
+      {
+        "payment_method": "CREDIT_CARD",
+        "order_count": 1142,
+        "total_inr": 3410652.0
+      },
+      {
+        "payment_method": "COD",
+        "order_count": 994,
+        "total_inr": 3044283.0
+      },
+      {
+        "payment_method": "DEBIT_CARD",
+        "order_count": 648,
+        "total_inr": 1941423.0
+      },
+      {
+        "payment_method": "NETBANKING",
+        "order_count": 422,
+        "total_inr": 1275945.0
+      },
+      {
+        "payment_method": "WALLET",
+        "order_count": 316,
+        "total_inr": 948657.0
+      }
+    ],
+    "lab3_defects_over_800": [
+      {
+        "defect_category": "LATE_DELIVERY",
+        "tag_count": 1280
+      },
+      {
+        "defect_category": "DAMAGED_ITEM",
+        "tag_count": 1090
+      },
+      {
+        "defect_category": "REFUND_DELAY",
+        "tag_count": 910
+      }
+    ],
+    "lab4_reviewer_role_metrics": [
+      {
+        "reviewer_role": "L1_AGENT",
+        "total_reviews": 1564,
+        "distinct_tickets": 1395,
+        "avg_handling_minutes": 10.78
+      },
+      {
+        "reviewer_role": "L2_SPECIALIST",
+        "total_reviews": 1005,
+        "distinct_tickets": 932,
+        "avg_handling_minutes": 23.69
+      },
+      {
+        "reviewer_role": "QA_AUDITOR",
+        "total_reviews": 533,
+        "distinct_tickets": 511,
+        "avg_handling_minutes": 18.33
+      },
+      {
+        "reviewer_role": "TEAM_LEAD",
+        "total_reviews": 398,
+        "distinct_tickets": 383,
+        "avg_handling_minutes": 16.61
+      }
+    ],
+    "lab5_pol_007_count": 152,
+    "lab5_pol_007_top10_rows": [
+      {
+        "review_id": "REV-000896",
+        "ticket_id": "TKT-002537",
+        "decision": "ESCALATED",
+        "reviewed_at": "2026-12-21 00:08:00"
+      },
+      {
+        "review_id": "REV-000445",
+        "ticket_id": "TKT-001651",
+        "decision": "ESCALATED",
+        "reviewed_at": "2026-12-20 20:19:00"
+      },
+      {
+        "review_id": "REV-000041",
+        "ticket_id": "TKT-003604",
+        "decision": "APPROVED",
+        "reviewed_at": "2026-12-10 21:30:00"
+      },
+      {
+        "review_id": "REV-003297",
+        "ticket_id": "TKT-001204",
+        "decision": "ESCALATED",
+        "reviewed_at": "2026-11-29 22:55:00"
+      },
+      {
+        "review_id": "REV-000493",
+        "ticket_id": "TKT-000122",
+        "decision": "ESCALATED",
+        "reviewed_at": "2026-11-27 22:45:00"
+      },
+      {
+        "review_id": "REV-001998",
+        "ticket_id": "TKT-001061",
+        "decision": "APPROVED",
+        "reviewed_at": "2026-11-25 04:56:00"
+      },
+      {
+        "review_id": "REV-001207",
+        "ticket_id": "TKT-004269",
+        "decision": "ESCALATED",
+        "reviewed_at": "2026-11-24 20:52:00"
+      },
+      {
+        "review_id": "REV-000536",
+        "ticket_id": "TKT-003353",
+        "decision": "APPROVED",
+        "reviewed_at": "2026-11-18 10:55:00"
+      },
+      {
+        "review_id": "REV-000047",
+        "ticket_id": "TKT-004394",
+        "decision": "ESCALATED",
+        "reviewed_at": "2026-11-07 05:48:00"
+      },
+      {
+        "review_id": "REV-000612",
+        "ticket_id": "TKT-001403",
+        "decision": "APPROVED",
+        "reviewed_at": "2026-10-23 09:32:00"
+      }
+    ],
+    "lab5_pol_007_oldest_row": {
+      "review_id": "REV-003303",
+      "ticket_id": "TKT-002201",
+      "decision": "NEEDS_INFO",
+      "reviewed_at": "2024-02-04 06:17:00"
+    },
+    "lab6_join_preview_top5": [
+      {
+        "defect_category": "DAMAGED_ITEM",
+        "pol_007_tag_hits": 54
+      },
+      {
+        "defect_category": "LATE_DELIVERY",
+        "pol_007_tag_hits": 37
+      },
+      {
+        "defect_category": "BILLING_ERROR",
+        "pol_007_tag_hits": 25
+      },
+      {
+        "defect_category": "PACKAGING_ISSUE",
+        "pol_007_tag_hits": 24
+      },
+      {
+        "defect_category": "REFUND_DELAY",
+        "pol_007_tag_hits": 21
+      }
+    ]
+  }
+}
