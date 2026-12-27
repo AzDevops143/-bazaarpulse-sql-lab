@@ -1,5 +1,11 @@
 # BazaarPulse Support Lab
 
+**Author:** Charantej
+
+![MySQL 8.0+](https://img.shields.io/badge/MySQL-8.0%2B-00758F?style=flat-square&logo=mysql&logoColor=white)
+![Rows 31,012](https://img.shields.io/badge/Rows-31%2C012-2563EB?style=flat-square)
+![Synthetic Data](https://img.shields.io/badge/Data-100%25%20Synthetic-16A34A?style=flat-square)
+
 A **100% original, deterministic, MySQL 8 + CSV SQL practice repository** modeling an Indian D2C marketplace and its customer-support operations (**31,012 rows** across 7 normalized relational tables).
 
 Built for practicing real-world SQL foundations — relational keys, `NULL` semantics, filtering, `DISTINCT`, `LIKE`, grouping, `HAVING`, grain checks with `COUNT(DISTINCT ...)`, and evidence audits — without bloated imports or proprietary data.
