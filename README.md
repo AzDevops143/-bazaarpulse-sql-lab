@@ -28,14 +28,21 @@ Built for practicing real-world SQL foundations — relational keys, `NULL` sema
 │   ├── 01_schema.sql            # MySQL 8 DDL (PK, FK, UNIQUE, CHECK, indexes)
 │   ├── 02_seed_data.sql         # Batched INSERTs (200 rows/statement, Workbench-safe)
 │   ├── 02_load_csv_mysql.sql    # Fast LOAD DATA LOCAL INFILE alternative
-│   ├── 03_challenge_queries.sql # 6 SQL challenge lab prompts + hints
-│   └── 04_solutions.sql         # 4 practice queries + verified solutions (Labs 1-6)
+│   ├── 03_challenge_queries.sql # Phase 1: 6 SQL challenge lab prompts + hints
+│   └── 04_solutions.sql         # Phase 1: 4 practice queries + verified solutions
+├── phase2/
+│   ├── 01_war_room_prompts.sql  # Phase 2: 5 Brutal FDE War Rooms + W1–W3 stretch prompts
+│   └── 02_war_room_solutions.sql# Phase 2: MySQL 8 JOIN/CTE/Window solutions + naive traps
 ├── scripts/
 │   ├── generate_data.py         # Reproducible stdlib-only generator (seed: 20261227)
-│   └── verify_queries.py        # Schema, seed-consistency & query verification script
+│   ├── verify_queries.py        # Phase 1 schema, seed-consistency & query verification
+│   ├── export_extended_stats.py # Extended stats exporter for handbook deep dives
+│   └── verify_phase2.py         # Phase 2 JOIN/CTE/Window verifier & JSON snapshot
 ├── docs/
 │   ├── SCHEMA.md                # Data dictionary & Mermaid ER diagram
-│   └── verified_results.json    # Exact verified counts & query outputs
+│   ├── verified_results.json    # Phase 1 exact verified counts & query outputs
+│   ├── extended_verified_stats.json # Deep-dive trace & trap proof snapshots
+│   └── phase2_verified_results.json # Phase 2 exact verified outputs (War Rooms + W1–W3)
 └── README.md
 ```
 

@@ -1,0 +1,1006 @@
+{
+  "dataset_name": "BazaarPulse Support Lab \u2014 Phase 2",
+  "repo_url": "https://github.com/AzDevops143/-bazaarpulse-sql-lab",
+  "seed": 20261227,
+  "table_row_counts": {
+    "customers": 2000,
+    "shop_orders": 6000,
+    "order_items": 9000,
+    "policy_rules": 12,
+    "helpdesk_tickets": 4500,
+    "defect_tags": 6000,
+    "ticket_qa_reviews": 3500
+  },
+  "ch1_joins_and_fanout": {
+    "shop_orders_inner_join_customers_rows": 6000,
+    "zero_order_customers_count": 150,
+    "zero_order_customers_sample": [
+      {
+        "customer_id": "CUST-00031",
+        "full_name": "Salman Shah",
+        "city": "Chennai",
+        "loyalty_tier": "Standard",
+        "signup_date": "2023-08-18"
+      },
+      {
+        "customer_id": "CUST-00040",
+        "full_name": "Shilpa Bhatia",
+        "city": "Kolkata",
+        "loyalty_tier": "Silver",
+        "signup_date": "2023-07-10"
+      },
+      {
+        "customer_id": "CUST-00048",
+        "full_name": "Manpreet Syed",
+        "city": "Kolkata",
+        "loyalty_tier": "Standard",
+        "signup_date": "2023-05-13"
+      },
+      {
+        "customer_id": "CUST-00053",
+        "full_name": "Sakshi Choudhary",
+        "city": "Delhi NCR",
+        "loyalty_tier": "Silver",
+        "signup_date": "2025-06-18"
+      },
+      {
+        "customer_id": "CUST-00056",
+        "full_name": "Kiran Syed",
+        "city": "Mumbai",
+        "loyalty_tier": "Standard",
+        "signup_date": "2024-06-15"
+      },
+      {
+        "customer_id": "CUST-00087",
+        "full_name": "Rashmi Siddiqui",
+        "city": "Chennai",
+        "loyalty_tier": "Silver",
+        "signup_date": "2023-09-04"
+      },
+      {
+        "customer_id": "CUST-00094",
+        "full_name": "Salman Gowda",
+        "city": "Hyderabad",
+        "loyalty_tier": "Standard",
+        "signup_date": "2025-06-26"
+      },
+      {
+        "customer_id": "CUST-00112",
+        "full_name": "Nadia Sarkar",
+        "city": "Mumbai",
+        "loyalty_tier": "Silver",
+        "signup_date": "2023-07-05"
+      }
+    ],
+    "pol_007_fanout_summary": {
+      "raw_join_rows": 200,
+      "distinct_reviews": 152,
+      "distinct_tickets": 148
+    },
+    "pol_007_fanout_by_defect": [
+      {
+        "defect_category": "DAMAGED_ITEM",
+        "raw_join_rows": 54,
+        "distinct_reviews": 51,
+        "distinct_tickets": 49
+      },
+      {
+        "defect_category": "LATE_DELIVERY",
+        "raw_join_rows": 37,
+        "distinct_reviews": 32,
+        "distinct_tickets": 31
+      },
+      {
+        "defect_category": "BILLING_ERROR",
+        "raw_join_rows": 25,
+        "distinct_reviews": 25,
+        "distinct_tickets": 25
+      },
+      {
+        "defect_category": "PACKAGING_ISSUE",
+        "raw_join_rows": 24,
+        "distinct_reviews": 24,
+        "distinct_tickets": 24
+      },
+      {
+        "defect_category": "REFUND_DELAY",
+        "raw_join_rows": 21,
+        "distinct_reviews": 21,
+        "distinct_tickets": 21
+      },
+      {
+        "defect_category": "MISSING_PART",
+        "raw_join_rows": 14,
+        "distinct_reviews": 13,
+        "distinct_tickets": 12
+      },
+      {
+        "defect_category": "WRONG_SIZE",
+        "raw_join_rows": 14,
+        "distinct_reviews": 14,
+        "distinct_tickets": 14
+      },
+      {
+        "defect_category": "QUALITY_MISMATCH",
+        "raw_join_rows": 11,
+        "distinct_reviews": 11,
+        "distinct_tickets": 11
+      }
+    ]
+  },
+  "ch2_ctes_and_case_when": {
+    "city_refund_and_cancel_rates": [
+      {
+        "city": "Ahmedabad",
+        "total_orders": 248,
+        "delivered_cnt": 157,
+        "returned_cnt": 31,
+        "cancelled_cnt": 20,
+        "return_rate_pct": 12.5,
+        "cancel_rate_pct": 8.06
+      },
+      {
+        "city": "Kolkata",
+        "total_orders": 432,
+        "delivered_cnt": 281,
+        "returned_cnt": 51,
+        "cancelled_cnt": 32,
+        "return_rate_pct": 11.81,
+        "cancel_rate_pct": 7.41
+      },
+      {
+        "city": "Delhi NCR",
+        "total_orders": 826,
+        "delivered_cnt": 529,
+        "returned_cnt": 97,
+        "cancelled_cnt": 69,
+        "return_rate_pct": 11.74,
+        "cancel_rate_pct": 8.35
+      },
+      {
+        "city": "Chennai",
+        "total_orders": 534,
+        "delivered_cnt": 351,
+        "returned_cnt": 59,
+        "cancelled_cnt": 43,
+        "return_rate_pct": 11.05,
+        "cancel_rate_pct": 8.05
+      },
+      {
+        "city": "Hyderabad",
+        "total_orders": 696,
+        "delivered_cnt": 483,
+        "returned_cnt": 76,
+        "cancelled_cnt": 42,
+        "return_rate_pct": 10.92,
+        "cancel_rate_pct": 6.03
+      },
+      {
+        "city": "Kochi",
+        "total_orders": 293,
+        "delivered_cnt": 189,
+        "returned_cnt": 31,
+        "cancelled_cnt": 23,
+        "return_rate_pct": 10.58,
+        "cancel_rate_pct": 7.85
+      },
+      {
+        "city": "Pune",
+        "total_orders": 549,
+        "delivered_cnt": 370,
+        "returned_cnt": 58,
+        "cancelled_cnt": 40,
+        "return_rate_pct": 10.56,
+        "cancel_rate_pct": 7.29
+      },
+      {
+        "city": "Mumbai",
+        "total_orders": 987,
+        "delivered_cnt": 629,
+        "returned_cnt": 100,
+        "cancelled_cnt": 85,
+        "return_rate_pct": 10.13,
+        "cancel_rate_pct": 8.61
+      },
+      {
+        "city": "Bengaluru",
+        "total_orders": 1147,
+        "delivered_cnt": 730,
+        "returned_cnt": 114,
+        "cancelled_cnt": 100,
+        "return_rate_pct": 9.94,
+        "cancel_rate_pct": 8.72
+      },
+      {
+        "city": "Jaipur",
+        "total_orders": 288,
+        "delivered_cnt": 193,
+        "returned_cnt": 27,
+        "cancelled_cnt": 30,
+        "return_rate_pct": 9.38,
+        "cancel_rate_pct": 10.42
+      }
+    ]
+  },
+  "ch3_window_functions": {
+    "top2_orders_per_loyalty_tier": [
+      {
+        "loyalty_tier": "Gold",
+        "rn": 1,
+        "order_id": "ORD-003855",
+        "customer_id": "CUST-01892",
+        "city": "Bengaluru",
+        "order_amount_inr": 13965.0
+      },
+      {
+        "loyalty_tier": "Gold",
+        "rn": 2,
+        "order_id": "ORD-002754",
+        "customer_id": "CUST-01905",
+        "city": "Bengaluru",
+        "order_amount_inr": 12784.0
+      },
+      {
+        "loyalty_tier": "Platinum",
+        "rn": 1,
+        "order_id": "ORD-001247",
+        "customer_id": "CUST-00298",
+        "city": "Bengaluru",
+        "order_amount_inr": 13437.0
+      },
+      {
+        "loyalty_tier": "Platinum",
+        "rn": 2,
+        "order_id": "ORD-003771",
+        "customer_id": "CUST-00183",
+        "city": "Chennai",
+        "order_amount_inr": 12687.0
+      },
+      {
+        "loyalty_tier": "Silver",
+        "rn": 1,
+        "order_id": "ORD-005959",
+        "customer_id": "CUST-00646",
+        "city": "Hyderabad",
+        "order_amount_inr": 16974.0
+      },
+      {
+        "loyalty_tier": "Silver",
+        "rn": 2,
+        "order_id": "ORD-004310",
+        "customer_id": "CUST-01328",
+        "city": "Chennai",
+        "order_amount_inr": 16786.0
+      },
+      {
+        "loyalty_tier": "Standard",
+        "rn": 1,
+        "order_id": "ORD-002334",
+        "customer_id": "CUST-00549",
+        "city": "Mumbai",
+        "order_amount_inr": 17624.0
+      },
+      {
+        "loyalty_tier": "Standard",
+        "rn": 2,
+        "order_id": "ORD-002902",
+        "customer_id": "CUST-01564",
+        "city": "Kolkata",
+        "order_amount_inr": 17314.0
+      }
+    ],
+    "rank_vs_dense_rank_tie_example": [
+      {
+        "customer_id": "CUST-01964",
+        "full_name": "Revathi Solanki",
+        "city": "Ahmedabad",
+        "order_count": 10,
+        "row_num": 1,
+        "rnk": 1,
+        "dense_rnk": 1
+      },
+      {
+        "customer_id": "CUST-00262",
+        "full_name": "Anirudh Desai",
+        "city": "Bengaluru",
+        "order_count": 9,
+        "row_num": 2,
+        "rnk": 2,
+        "dense_rnk": 2
+      },
+      {
+        "customer_id": "CUST-00310",
+        "full_name": "Devansh Mathew",
+        "city": "Hyderabad",
+        "order_count": 9,
+        "row_num": 3,
+        "rnk": 2,
+        "dense_rnk": 2
+      },
+      {
+        "customer_id": "CUST-00712",
+        "full_name": "Lokesh Verma",
+        "city": "Mumbai",
+        "order_count": 9,
+        "row_num": 4,
+        "rnk": 2,
+        "dense_rnk": 2
+      },
+      {
+        "customer_id": "CUST-01369",
+        "full_name": "Manish Sinha",
+        "city": "Pune",
+        "order_count": 9,
+        "row_num": 5,
+        "rnk": 2,
+        "dense_rnk": 2
+      },
+      {
+        "customer_id": "CUST-01634",
+        "full_name": "Reyansh Verma",
+        "city": "Delhi NCR",
+        "order_count": 9,
+        "row_num": 6,
+        "rnk": 2,
+        "dense_rnk": 2
+      },
+      {
+        "customer_id": "CUST-01764",
+        "full_name": "Lakshmi Kale",
+        "city": "Bengaluru",
+        "order_count": 9,
+        "row_num": 7,
+        "rnk": 2,
+        "dense_rnk": 2
+      },
+      {
+        "customer_id": "CUST-00095",
+        "full_name": "Jatin Kulkarni",
+        "city": "Mumbai",
+        "order_count": 8,
+        "row_num": 8,
+        "rnk": 8,
+        "dense_rnk": 3
+      },
+      {
+        "customer_id": "CUST-00109",
+        "full_name": "Pallavi Das",
+        "city": "Mumbai",
+        "order_count": 8,
+        "row_num": 9,
+        "rnk": 8,
+        "dense_rnk": 3
+      },
+      {
+        "customer_id": "CUST-00113",
+        "full_name": "Gayatri George",
+        "city": "Delhi NCR",
+        "order_count": 8,
+        "row_num": 10,
+        "rnk": 8,
+        "dense_rnk": 3
+      }
+    ],
+    "mom_revenue_lag_2026_06_to_11": [
+      {
+        "ym": "2026-06",
+        "order_count": 213,
+        "revenue_inr": 626632.0,
+        "prev_month_inr": null,
+        "mom_delta_inr": null,
+        "mom_pct": null
+      },
+      {
+        "ym": "2026-07",
+        "order_count": 225,
+        "revenue_inr": 685007.0,
+        "prev_month_inr": 626632.0,
+        "mom_delta_inr": 58375.0,
+        "mom_pct": 9.32
+      },
+      {
+        "ym": "2026-08",
+        "order_count": 221,
+        "revenue_inr": 704973.0,
+        "prev_month_inr": 685007.0,
+        "mom_delta_inr": 19966.0,
+        "mom_pct": 2.91
+      },
+      {
+        "ym": "2026-09",
+        "order_count": 235,
+        "revenue_inr": 704817.0,
+        "prev_month_inr": 704973.0,
+        "mom_delta_inr": -156.0,
+        "mom_pct": -0.02
+      },
+      {
+        "ym": "2026-10",
+        "order_count": 228,
+        "revenue_inr": 801248.0,
+        "prev_month_inr": 704817.0,
+        "mom_delta_inr": 96431.0,
+        "mom_pct": 13.68
+      },
+      {
+        "ym": "2026-11",
+        "order_count": 228,
+        "revenue_inr": 705721.0,
+        "prev_month_inr": 801248.0,
+        "mom_delta_inr": -95527.0,
+        "mom_pct": -11.92
+      }
+    ]
+  },
+  "war_room_1_phantom_revenue": {
+    "all_returned_orders": {
+      "all_returned_orders": 644,
+      "all_returned_inr": 1965841.0
+    },
+    "naive_buggy_join": {
+      "naive_joined_rows": 646,
+      "naive_inflated_inr": 1998517.0
+    },
+    "deduplicated_truth": {
+      "unique_returned_ticketed_orders": 402,
+      "true_returned_inr": 1228658.0
+    },
+    "inflation_inr": 769859.0,
+    "inflation_pct": 62.66,
+    "dedup_by_defect_category": [
+      {
+        "defect_category": "LATE_DELIVERY",
+        "distinct_returned_orders": 125,
+        "order_inr_exposed": 404662.0
+      },
+      {
+        "defect_category": "REFUND_DELAY",
+        "distinct_returned_orders": 107,
+        "order_inr_exposed": 320989.0
+      },
+      {
+        "defect_category": "DAMAGED_ITEM",
+        "distinct_returned_orders": 102,
+        "order_inr_exposed": 291738.0
+      },
+      {
+        "defect_category": "MISSING_PART",
+        "distinct_returned_orders": 68,
+        "order_inr_exposed": 212508.0
+      },
+      {
+        "defect_category": "WRONG_SIZE",
+        "distinct_returned_orders": 56,
+        "order_inr_exposed": 179302.0
+      },
+      {
+        "defect_category": "PACKAGING_ISSUE",
+        "distinct_returned_orders": 47,
+        "order_inr_exposed": 153784.0
+      },
+      {
+        "defect_category": "BILLING_ERROR",
+        "distinct_returned_orders": 53,
+        "order_inr_exposed": 153016.0
+      },
+      {
+        "defect_category": "QUALITY_MISMATCH",
+        "distinct_returned_orders": 41,
+        "order_inr_exposed": 120613.0
+      }
+    ]
+  },
+  "war_room_2_vips_at_risk": {
+    "qualifying_vip_count": 22,
+    "vips": [
+      {
+        "customer_id": "CUST-01893",
+        "full_name": "Samuel Malhotra",
+        "city": "Jaipur",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 7,
+        "delivered_spend_inr": 23527.0,
+        "max_tickets_on_one_order": 3,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00310",
+        "full_name": "Devansh Mathew",
+        "city": "Hyderabad",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 8,
+        "delivered_spend_inr": 18592.0,
+        "max_tickets_on_one_order": 3,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00292",
+        "full_name": "Ishita Choudhary",
+        "city": "Chennai",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 4,
+        "delivered_spend_inr": 17470.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00429",
+        "full_name": "Hemant D'Souza",
+        "city": "Pune",
+        "loyalty_tier": "Platinum",
+        "delivered_orders": 4,
+        "delivered_spend_inr": 15777.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-01630",
+        "full_name": "Mohan Bose",
+        "city": "Mumbai",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 3,
+        "delivered_spend_inr": 15471.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-01418",
+        "full_name": "Venkat Kale",
+        "city": "Pune",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 4,
+        "delivered_spend_inr": 15064.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-01878",
+        "full_name": "Naveen Patil",
+        "city": "Delhi NCR",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 4,
+        "delivered_spend_inr": 14773.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-01360",
+        "full_name": "Suresh Sawant",
+        "city": "Bengaluru",
+        "loyalty_tier": "Platinum",
+        "delivered_orders": 4,
+        "delivered_spend_inr": 14757.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-01144",
+        "full_name": "Arvind Patil",
+        "city": "Bengaluru",
+        "loyalty_tier": "Platinum",
+        "delivered_orders": 5,
+        "delivered_spend_inr": 14540.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-01481",
+        "full_name": "Vikram Reddy",
+        "city": "Pune",
+        "loyalty_tier": "Platinum",
+        "delivered_orders": 2,
+        "delivered_spend_inr": 13534.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 2
+      },
+      {
+        "customer_id": "CUST-01846",
+        "full_name": "Krishna Sen",
+        "city": "Mumbai",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 5,
+        "delivered_spend_inr": 13280.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 2
+      },
+      {
+        "customer_id": "CUST-00044",
+        "full_name": "Zaid Srivastava",
+        "city": "Jaipur",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 3,
+        "delivered_spend_inr": 12883.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00308",
+        "full_name": "Zaid Sodhi",
+        "city": "Jaipur",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 4,
+        "delivered_spend_inr": 12752.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 2
+      },
+      {
+        "customer_id": "CUST-00011",
+        "full_name": "Hemant Dhillon",
+        "city": "Bengaluru",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 5,
+        "delivered_spend_inr": 12231.0,
+        "max_tickets_on_one_order": 3,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00756",
+        "full_name": "Fatima Srinivasan",
+        "city": "Pune",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 3,
+        "delivered_spend_inr": 12012.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00901",
+        "full_name": "Aditya Krishnan",
+        "city": "Mumbai",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 3,
+        "delivered_spend_inr": 11944.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00247",
+        "full_name": "Abhishek Ghosh",
+        "city": "Pune",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 4,
+        "delivered_spend_inr": 11244.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-01377",
+        "full_name": "Vivaan Sandhu",
+        "city": "Jaipur",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 2,
+        "delivered_spend_inr": 11134.0,
+        "max_tickets_on_one_order": 3,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00240",
+        "full_name": "Sanjay Shaikh",
+        "city": "Delhi NCR",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 3,
+        "delivered_spend_inr": 10886.0,
+        "max_tickets_on_one_order": 3,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00895",
+        "full_name": "Deepika Mirza",
+        "city": "Mumbai",
+        "loyalty_tier": "Platinum",
+        "delivered_orders": 4,
+        "delivered_spend_inr": 10813.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-00322",
+        "full_name": "Chetan Siddiqui",
+        "city": "Delhi NCR",
+        "loyalty_tier": "Platinum",
+        "delivered_orders": 3,
+        "delivered_spend_inr": 10793.0,
+        "max_tickets_on_one_order": 3,
+        "open_or_escalated_cnt": 1
+      },
+      {
+        "customer_id": "CUST-01260",
+        "full_name": "Mayank Qureshi",
+        "city": "Delhi NCR",
+        "loyalty_tier": "Gold",
+        "delivered_orders": 4,
+        "delivered_spend_inr": 10685.0,
+        "max_tickets_on_one_order": 2,
+        "open_or_escalated_cnt": 1
+      }
+    ]
+  },
+  "war_room_3_ghost_policy_and_sla": {
+    "naive_audit": {
+      "total_rule_reviews": 2369,
+      "hidden_unresolved_nulls": 607,
+      "visible_breaches": 1392
+    },
+    "resolved_rule_reviews_total": 1762,
+    "resolved_sla_breaches_total": 1392,
+    "by_reviewer_role": [
+      {
+        "reviewer_role": "TEAM_LEAD",
+        "resolved_rule_reviews": 225,
+        "sla_breaches": 184,
+        "breach_rate_pct": 81.78
+      },
+      {
+        "reviewer_role": "L2_SPECIALIST",
+        "resolved_rule_reviews": 484,
+        "sla_breaches": 381,
+        "breach_rate_pct": 78.72
+      },
+      {
+        "reviewer_role": "L1_AGENT",
+        "resolved_rule_reviews": 775,
+        "sla_breaches": 610,
+        "breach_rate_pct": 78.71
+      },
+      {
+        "reviewer_role": "QA_AUDITOR",
+        "resolved_rule_reviews": 278,
+        "sla_breaches": 217,
+        "breach_rate_pct": 78.06
+      }
+    ],
+    "ghost_inactive_policies": [
+      {
+        "rule_id": "POL-010",
+        "rule_name": "Expired Coupon Adjustment Review",
+        "active_flag": 0,
+        "unexpected_fire_count": 217
+      }
+    ]
+  },
+  "war_room_4_first_ticket_time": {
+    "delivered_orders_with_tickets": 2879,
+    "total_pre_delivery_first_tickets": 802,
+    "by_channel": [
+      {
+        "channel": "PHONE",
+        "first_ticket_orders": 414,
+        "avg_days_after_delivery": 7.58,
+        "min_days_after_delivery": -8.59,
+        "max_days_after_delivery": 574.25,
+        "pre_delivery_tickets": 127
+      },
+      {
+        "channel": "EMAIL",
+        "first_ticket_orders": 620,
+        "avg_days_after_delivery": 6.99,
+        "min_days_after_delivery": -8.62,
+        "max_days_after_delivery": 859.35,
+        "pre_delivery_tickets": 159
+      },
+      {
+        "channel": "APP_CHAT",
+        "first_ticket_orders": 1064,
+        "avg_days_after_delivery": 6.45,
+        "min_days_after_delivery": -8.63,
+        "max_days_after_delivery": 910.08,
+        "pre_delivery_tickets": 296
+      },
+      {
+        "channel": "WHATSAPP",
+        "first_ticket_orders": 781,
+        "avg_days_after_delivery": 6.2,
+        "min_days_after_delivery": -8.64,
+        "max_days_after_delivery": 761.52,
+        "pre_delivery_tickets": 220
+      }
+    ]
+  },
+  "war_room_5_city_pareto": {
+    "rows": [
+      {
+        "city": "Bengaluru",
+        "defect_category": "DAMAGED_ITEM",
+        "urgent_tickets": 46,
+        "city_total_urgent_tags": 144,
+        "share_pct": 31.94,
+        "cum_share_pct": 31.94
+      },
+      {
+        "city": "Bengaluru",
+        "defect_category": "LATE_DELIVERY",
+        "urgent_tickets": 18,
+        "city_total_urgent_tags": 144,
+        "share_pct": 12.5,
+        "cum_share_pct": 44.44
+      },
+      {
+        "city": "Bengaluru",
+        "defect_category": "REFUND_DELAY",
+        "urgent_tickets": 18,
+        "city_total_urgent_tags": 144,
+        "share_pct": 12.5,
+        "cum_share_pct": 56.94
+      },
+      {
+        "city": "Bengaluru",
+        "defect_category": "BILLING_ERROR",
+        "urgent_tickets": 17,
+        "city_total_urgent_tags": 144,
+        "share_pct": 11.81,
+        "cum_share_pct": 68.75
+      },
+      {
+        "city": "Bengaluru",
+        "defect_category": "MISSING_PART",
+        "urgent_tickets": 16,
+        "city_total_urgent_tags": 144,
+        "share_pct": 11.11,
+        "cum_share_pct": 79.86
+      },
+      {
+        "city": "Bengaluru",
+        "defect_category": "QUALITY_MISMATCH",
+        "urgent_tickets": 11,
+        "city_total_urgent_tags": 144,
+        "share_pct": 7.64,
+        "cum_share_pct": 87.5
+      },
+      {
+        "city": "Bengaluru",
+        "defect_category": "WRONG_SIZE",
+        "urgent_tickets": 10,
+        "city_total_urgent_tags": 144,
+        "share_pct": 6.94,
+        "cum_share_pct": 94.44
+      },
+      {
+        "city": "Bengaluru",
+        "defect_category": "PACKAGING_ISSUE",
+        "urgent_tickets": 8,
+        "city_total_urgent_tags": 144,
+        "share_pct": 5.56,
+        "cum_share_pct": 100.0
+      },
+      {
+        "city": "Mumbai",
+        "defect_category": "DAMAGED_ITEM",
+        "urgent_tickets": 41,
+        "city_total_urgent_tags": 116,
+        "share_pct": 35.34,
+        "cum_share_pct": 35.34
+      },
+      {
+        "city": "Mumbai",
+        "defect_category": "LATE_DELIVERY",
+        "urgent_tickets": 21,
+        "city_total_urgent_tags": 116,
+        "share_pct": 18.1,
+        "cum_share_pct": 53.45
+      },
+      {
+        "city": "Mumbai",
+        "defect_category": "REFUND_DELAY",
+        "urgent_tickets": 13,
+        "city_total_urgent_tags": 116,
+        "share_pct": 11.21,
+        "cum_share_pct": 64.66
+      },
+      {
+        "city": "Mumbai",
+        "defect_category": "MISSING_PART",
+        "urgent_tickets": 12,
+        "city_total_urgent_tags": 116,
+        "share_pct": 10.34,
+        "cum_share_pct": 75.0
+      },
+      {
+        "city": "Mumbai",
+        "defect_category": "BILLING_ERROR",
+        "urgent_tickets": 11,
+        "city_total_urgent_tags": 116,
+        "share_pct": 9.48,
+        "cum_share_pct": 84.48
+      },
+      {
+        "city": "Mumbai",
+        "defect_category": "PACKAGING_ISSUE",
+        "urgent_tickets": 10,
+        "city_total_urgent_tags": 116,
+        "share_pct": 8.62,
+        "cum_share_pct": 93.1
+      },
+      {
+        "city": "Mumbai",
+        "defect_category": "QUALITY_MISMATCH",
+        "urgent_tickets": 4,
+        "city_total_urgent_tags": 116,
+        "share_pct": 3.45,
+        "cum_share_pct": 96.55
+      },
+      {
+        "city": "Mumbai",
+        "defect_category": "WRONG_SIZE",
+        "urgent_tickets": 4,
+        "city_total_urgent_tags": 116,
+        "share_pct": 3.45,
+        "cum_share_pct": 100.0
+      }
+    ]
+  },
+  "stretch_cases": {
+    "W1_damaged_and_pol007_delivered": {
+      "order_count": 39,
+      "distinct_customers": 38,
+      "total_inr": 115672.0
+    },
+    "W2_inter_order_gap_by_tier": [
+      {
+        "loyalty_tier": "Standard",
+        "gap_intervals": 1748,
+        "avg_days_between_orders": 181.69,
+        "min_days": 0,
+        "max_days": 925
+      },
+      {
+        "loyalty_tier": "Silver",
+        "gap_intervals": 1262,
+        "avg_days_between_orders": 184.44,
+        "min_days": 0,
+        "max_days": 930
+      },
+      {
+        "loyalty_tier": "Gold",
+        "gap_intervals": 831,
+        "avg_days_between_orders": 187.36,
+        "min_days": 0,
+        "max_days": 904
+      },
+      {
+        "loyalty_tier": "Platinum",
+        "gap_intervals": 309,
+        "avg_days_between_orders": 199.08,
+        "min_days": 1,
+        "max_days": 981
+      }
+    ],
+    "W3_category_ticket_rate": [
+      {
+        "category": "Books",
+        "category_orders": 1335,
+        "ticketed_category_orders": 874,
+        "ticket_rate_pct": 65.47
+      },
+      {
+        "category": "Electronics",
+        "category_orders": 1544,
+        "ticketed_category_orders": 977,
+        "ticket_rate_pct": 63.28
+      },
+      {
+        "category": "Beauty",
+        "category_orders": 1353,
+        "ticketed_category_orders": 853,
+        "ticket_rate_pct": 63.05
+      },
+      {
+        "category": "Apparel",
+        "category_orders": 1576,
+        "ticketed_category_orders": 986,
+        "ticket_rate_pct": 62.56
+      },
+      {
+        "category": "Home & Kitchen",
+        "category_orders": 1570,
+        "ticketed_category_orders": 978,
+        "ticket_rate_pct": 62.29
+      },
+      {
+        "category": "Fitness",
+        "category_orders": 1141,
+        "ticketed_category_orders": 705,
+        "ticket_rate_pct": 61.79
+      }
+    ]
+  }
+}
