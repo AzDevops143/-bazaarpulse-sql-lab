@@ -37,8 +37,9 @@ Built for practicing real-world SQL foundations — relational keys, `NULL` sema
 │   ├── 01_indexes_explain.sql   # Phase 3: SARGability, Leftmost Prefix, Covering & EXPLAIN
 │   ├── 02_data_quality_gates.sql# Phase 3: Automated DQ-01..DQ-12 invariant & warning gates
 │   ├── 03_transactions_locking.sql # Phase 3: refund_ledger, FOR UPDATE, isolation & deadlocks
-│   ├── 04_fire_drills_prompts.sql  # Phase 3: 5 PagerDuty Fire Drills + P1–P3 stretch prompts
-│   └── 05_fire_drills_solutions.sql# Phase 3: Recursive CTE, cohorts, JSON recon & keyset paging
+│   ├── 04_fire_drills_prompts.sql  # Phase 3: 8 PagerDuty Fire Drills (FD1–FD8) + P1–P3
+│   ├── 05_fire_drills_solutions.sql# Phase 3: Recursive CTE, cohorts, JSON, SCD2, chunking & window
+│   └── 06_scd2_outbox_views.sql    # Phase 3: SCD Type 2, analytical VIEW, rollup & Outbox CDC
 ├── scripts/
 │   ├── generate_data.py         # Reproducible stdlib-only generator (seed: 20261227)
 │   ├── verify_queries.py        # Phase 1 schema, seed-consistency & query verification

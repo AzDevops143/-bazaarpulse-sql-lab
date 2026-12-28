@@ -96,8 +96,11 @@ CREATE TABLE ticket_qa_reviews (
     reviewed_at       TEXT NOT NULL
 );
 
--- Tuning indexes mirroring phase3/01_indexes_explain.sql
+-- Tuning indexes mirroring phase3/01_indexes_explain.sql & OR->UNION ALL check
 CREATE INDEX idx_orders_date_amt ON shop_orders (order_date, order_amount_inr);
+CREATE INDEX idx_orders_payment_method ON shop_orders (payment_method);
+CREATE INDEX idx_orders_status ON shop_orders (order_status);
+CREATE INDEX idx_orders_cust_amt ON shop_orders (customer_id, order_amount_inr);
 CREATE INDEX idx_cust_city_signup ON customers (city, signup_date);
 CREATE INDEX idx_tkt_status_created_id ON helpdesk_tickets (ticket_status, created_at DESC, ticket_id DESC);
 """
@@ -157,6 +160,7 @@ def main() -> None:
         "03_transactions_locking.sql",
         "04_fire_drills_prompts.sql",
         "05_fire_drills_solutions.sql",
+        "06_scd2_outbox_views.sql",
     ):
         assert (PHASE3_DIR / name).is_file(), f"Missing {name}"
     prompts_clean = "\n".join(
@@ -200,6 +204,22 @@ def main() -> None:
         "covering_open_queue": eqp(
             conn,
             "SELECT ticket_id, created_at FROM helpdesk_tickets WHERE ticket_status = 'OPEN' ORDER BY created_at DESC, ticket_id DESC LIMIT 10",
+        ),
+        "or_unindexed_vs_union_all_or": eqp(
+            conn,
+            "SELECT order_id FROM shop_orders WHERE payment_method = 'UPI' OR order_status = 'RETURNED'",
+        ),
+        "or_unindexed_vs_union_all_union": eqp(
+            conn,
+            "SELECT order_id FROM shop_orders WHERE payment_method = 'UPI' UNION ALL SELECT order_id FROM shop_orders WHERE order_status = 'RETURNED' AND payment_method <> 'UPI'",
+        ),
+        "fd8_correlated_subquery": eqp(
+            conn,
+            "SELECT o.order_id FROM shop_orders o WHERE o.order_amount_inr > (SELECT AVG(o2.order_amount_inr) FROM shop_orders o2 WHERE o2.customer_id = o.customer_id)",
+        ),
+        "fd8_window_rewrite": eqp(
+            conn,
+            "WITH x AS (SELECT order_id, order_amount_inr, AVG(order_amount_inr) OVER (PARTITION BY customer_id) AS a FROM shop_orders) SELECT order_id FROM x WHERE order_amount_inr > a",
         ),
     }
     assert any("SCAN" in s for s in plans["non_sargable_year_order_date"])
@@ -421,28 +441,108 @@ def main() -> None:
         ORDER BY created_at DESC, ticket_id DESC
         LIMIT 1 OFFSET 19
     """)[0]
-    keyset_page3 = fetch_dicts(conn, """
+    cur = conn.execute(
+        """
         SELECT ticket_id, order_id, channel, priority, created_at
         FROM helpdesk_tickets
         WHERE ticket_status = 'OPEN'
           AND (created_at < ? OR (created_at = ? AND ticket_id < ?))
         ORDER BY created_at DESC, ticket_id DESC
         LIMIT 10
-    """, (cursor_row20["created_at"], cursor_row20["created_at"], cursor_row20["ticket_id"])) if False else [
-        dict(zip(
-            ("ticket_id", "order_id", "channel", "priority", "created_at"),
-            r,
-        ))
-        for r in conn.execute("""
-            SELECT ticket_id, order_id, channel, priority, created_at
-            FROM helpdesk_tickets
-            WHERE ticket_status = 'OPEN'
-              AND (created_at < ? OR (created_at = ? AND ticket_id < ?))
-            ORDER BY created_at DESC, ticket_id DESC
-            LIMIT 10
-        """, (cursor_row20["created_at"], cursor_row20["created_at"], cursor_row20["ticket_id"])).fetchall()
-    ]
+        """,
+        (cursor_row20["created_at"], cursor_row20["created_at"], cursor_row20["ticket_id"]),
+    )
+    keyset_page3 = [dict(zip([d[0] for d in cur.description], r)) for r in cur.fetchall()]
     assert offset_page3 == keyset_page3 and len(keyset_page3) == 10
+
+    # ------------------------------------------------------------------
+    # 5B. FD6: SCD Type 2 Point-in-Time Loyalty Tier Join
+    # ------------------------------------------------------------------
+    conn.execute("""
+        CREATE TABLE customer_tier_history (
+            history_id   INTEGER PRIMARY KEY AUTOINCREMENT,
+            customer_id  TEXT NOT NULL REFERENCES customers(customer_id),
+            loyalty_tier TEXT NOT NULL,
+            valid_from   TEXT NOT NULL,
+            valid_to     TEXT,
+            is_current   INTEGER NOT NULL
+        )
+    """)
+    conn.executemany(
+        "INSERT INTO customer_tier_history (customer_id, loyalty_tier, valid_from, valid_to, is_current) VALUES (?, ?, ?, ?, ?)",
+        [
+            ("CUST-00718", "Gold", "2023-05-08", "2025-10-01", 0),
+            ("CUST-00718", "Platinum", "2025-10-01", None, 1),
+            ("CUST-01893", "Silver", "2025-03-28", "2026-01-01", 0),
+            ("CUST-01893", "Gold", "2026-01-01", None, 1),
+        ],
+    )
+    fd6_scd2_rows = fetch_dicts(conn, """
+        SELECT o.order_id, o.customer_id, o.order_date, o.order_amount_inr,
+               c.loyalty_tier AS current_tier_snapshot,
+               h.loyalty_tier AS tier_at_checkout_scd2
+        FROM shop_orders o
+        INNER JOIN customers c ON o.customer_id = c.customer_id
+        INNER JOIN customer_tier_history h
+          ON o.customer_id = h.customer_id
+         AND o.order_date >= h.valid_from
+         AND (h.valid_to IS NULL OR o.order_date < h.valid_to)
+        WHERE o.customer_id IN ('CUST-00718', 'CUST-01893')
+        ORDER BY o.customer_id ASC, o.order_date ASC, o.order_id ASC
+    """)
+    ord_3254_scd2 = next(r for r in fd6_scd2_rows if r["order_id"] == "ORD-003254")
+    assert ord_3254_scd2["current_tier_snapshot"] == "Platinum"
+    assert ord_3254_scd2["tier_at_checkout_scd2"] == "Gold"
+    assert len(fd6_scd2_rows) == 13
+
+    # ------------------------------------------------------------------
+    # 5C. FD8: Correlated Subquery vs Single-Pass Window Rewrite
+    # ------------------------------------------------------------------
+    fd8_window_summary = fetch_dicts(conn, """
+        WITH order_with_cust_avg AS (
+            SELECT order_id, customer_id, order_date, order_amount_inr,
+                   AVG(order_amount_inr) OVER (PARTITION BY customer_id) AS customer_avg_inr
+            FROM shop_orders
+        )
+        SELECT COUNT(*) AS above_avg_order_count,
+               ROUND(SUM(order_amount_inr), 2) AS above_avg_total_inr
+        FROM order_with_cust_avg
+        WHERE order_amount_inr > customer_avg_inr
+    """)[0]
+    fd8_correlated_summary = fetch_dicts(conn, """
+        SELECT COUNT(*) AS above_avg_order_count,
+               ROUND(SUM(o.order_amount_inr), 2) AS above_avg_total_inr
+        FROM shop_orders o
+        WHERE o.order_amount_inr > (
+            SELECT AVG(o2.order_amount_inr)
+            FROM shop_orders o2
+            WHERE o2.customer_id = o.customer_id
+        )
+    """)[0]
+    assert fd8_window_summary == fd8_correlated_summary
+    fd8_top5 = fetch_dicts(conn, """
+        WITH order_with_cust_avg AS (
+            SELECT order_id, customer_id, order_date, order_amount_inr,
+                   ROUND(AVG(order_amount_inr) OVER (PARTITION BY customer_id), 2) AS customer_avg_inr
+            FROM shop_orders
+        )
+        SELECT order_id, customer_id, order_date, order_amount_inr, customer_avg_inr,
+               ROUND(order_amount_inr - customer_avg_inr, 2) AS delta_above_avg_inr
+        FROM order_with_cust_avg
+        WHERE order_amount_inr > customer_avg_inr
+        ORDER BY delta_above_avg_inr DESC, order_id ASC
+        LIMIT 5
+    """)
+
+    # OR vs UNION ALL count equality proof
+    or_count = conn.execute(
+        "SELECT COUNT(*) FROM shop_orders WHERE payment_method = 'UPI' OR order_status = 'RETURNED'"
+    ).fetchone()[0]
+    union_all_count = conn.execute(
+        "SELECT COUNT(*) FROM (SELECT order_id FROM shop_orders WHERE payment_method = 'UPI' "
+        "UNION ALL SELECT order_id FROM shop_orders WHERE order_status = 'RETURNED' AND payment_method <> 'UPI')"
+    ).fetchone()[0]
+    assert or_count == union_all_count
 
     # ------------------------------------------------------------------
     # 6. Staff Stretch Drills (P1-P3)
@@ -472,6 +572,25 @@ def main() -> None:
         FROM dup_pairs
     """)[0]
 
+    p2_same_day_rows = fetch_dicts(conn, """
+        SELECT customer_id, order_date, COUNT(*) AS orders_that_day,
+               ROUND(SUM(order_amount_inr), 2) AS day_inr
+        FROM shop_orders
+        GROUP BY customer_id, order_date
+        HAVING COUNT(*) > 1
+        ORDER BY order_date ASC, customer_id ASC
+    """)
+    p1_sample_top5 = fetch_dicts(conn, """
+        SELECT customer_id,
+               SUM(CASE WHEN order_date < '2026-01-01' THEN 1 ELSE 0 END) AS orders_2025,
+               SUM(CASE WHEN order_date >= '2026-01-01' THEN 1 ELSE 0 END) AS orders_2026
+        FROM shop_orders
+        WHERE order_date >= '2025-01-01' AND order_date < '2027-01-01'
+        GROUP BY customer_id
+        HAVING orders_2025 > 0 AND orders_2026 > 0
+        ORDER BY (orders_2025 + orders_2026) DESC, customer_id ASC
+        LIMIT 5
+    """)
     p3_silent_dates = [r["ticket_date"] for r in calendar_dec2026 if r["ticket_cnt"] == 0]
 
     payload = {
@@ -480,6 +599,7 @@ def main() -> None:
         "seed": 20261227,
         "table_row_counts": counts,
         "explain_query_plans_sqlite": plans,
+        "or_vs_union_all_row_count": or_count,
         "fd1_2026_ytd": fd1_2026,
         "data_quality_gates": {
             "gates": dq_gates,
@@ -506,9 +626,21 @@ def main() -> None:
             "page3_exact_match": offset_page3 == keyset_page3,
             "page3_rows": keyset_page3,
         },
+        "fd6_scd2_point_in_time": {
+            "row_count": len(fd6_scd2_rows),
+            "ord_003254_check": ord_3254_scd2,
+            "rows": fd6_scd2_rows,
+        },
+        "fd8_window_vs_correlated": {
+            "summary": fd8_window_summary,
+            "matches_correlated": fd8_window_summary == fd8_correlated_summary,
+            "top5_above_customer_avg": fd8_top5,
+        },
         "stretch_drills": {
             "P1_retained_2025_2026_customers": p1_retained_25_26,
+            "P1_top5_sample": p1_sample_top5,
             "P2_same_day_repeat_orders": p2_same_day_dups,
+            "P2_full_rows": p2_same_day_rows,
             "P3_silent_dates_dec_2026": p3_silent_dates,
         },
     }
@@ -521,6 +653,9 @@ def main() -> None:
     print(f"FD3: {len(zero_ticket_days)}/21 zero-ticket days {zero_ticket_days}; total={sum(r['ticket_cnt'] for r in calendar_dec2026)} tickets")
     print(f"FD4: {recon_counts}")
     print(f"FD5: page 3 exact match = {offset_page3 == keyset_page3}, cursor={cursor_row20}")
+    print(f"FD6: {len(fd6_scd2_rows)} SCD2 rows; ORD-003254 current={ord_3254_scd2['current_tier_snapshot']} vs checkout={ord_3254_scd2['tier_at_checkout_scd2']}")
+    print(f"FD8: {fd8_window_summary}, top1={fd8_top5[0]}")
+    print(f"OR vs UNION ALL count: {or_count}")
     print(f"P1={p1_retained_25_26}, P2={p2_same_day_dups}, P3={p3_silent_dates}")
 
 

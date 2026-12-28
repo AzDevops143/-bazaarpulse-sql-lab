@@ -154,6 +154,85 @@ LIMIT 10;
 -- );
 
 
+-- ---------------------------------------------------------------------
+-- FIRE DRILL 6: SCD Type 2 Point-in-Time Loyalty Tier Join
+-- ---------------------------------------------------------------------
+-- Prerequisite: execute phase3/06_scd2_outbox_views.sql
+SELECT
+    o.order_id,
+    o.customer_id,
+    o.order_date,
+    o.order_amount_inr,
+    c.loyalty_tier AS current_tier_snapshot,
+    h.loyalty_tier AS tier_at_checkout_scd2
+FROM shop_orders o
+INNER JOIN customers c
+    ON o.customer_id = c.customer_id
+INNER JOIN customer_tier_history h
+    ON o.customer_id = h.customer_id
+   AND o.order_date >= h.valid_from
+   AND (h.valid_to IS NULL OR o.order_date < h.valid_to)
+WHERE o.customer_id IN ('CUST-00718', 'CUST-01893')
+ORDER BY o.customer_id ASC, o.order_date ASC, o.order_id ASC;
+
+
+-- ---------------------------------------------------------------------
+-- FIRE DRILL 7: Chunked PK Batch Update (Avoiding Gap-Lock Contention)
+-- ---------------------------------------------------------------------
+-- [BAD] Locks huge date range + gap locks in a single long transaction:
+--   UPDATE helpdesk_tickets
+--   SET ticket_status = 'CLOSED'
+--   WHERE ticket_status = 'RESOLVED' AND created_at < '2024-06-01';
+--
+-- [GOOD] Short committed batches ordered by PRIMARY KEY (500 rows/tx):
+--   Loop in Python/app worker with last_id = '' until rows_affected = 0:
+--   START TRANSACTION;
+--   UPDATE helpdesk_tickets
+--   SET ticket_status = 'CLOSED'
+--   WHERE ticket_id IN (
+--       SELECT ticket_id FROM (
+--           SELECT ticket_id
+--           FROM helpdesk_tickets
+--           WHERE ticket_id > @last_id
+--             AND ticket_status = 'RESOLVED'
+--             AND created_at < '2024-06-01'
+--           ORDER BY ticket_id ASC
+--           LIMIT 500
+--       ) batch
+--   );
+--   COMMIT;
+--   -- Advance @last_id to MAX(ticket_id) from batch; sleep 50ms if needed.
+
+
+-- ---------------------------------------------------------------------
+-- FIRE DRILL 8: Correlated Subquery -> Single-Pass Window Rewrite
+-- ---------------------------------------------------------------------
+-- [LEGACY CORRELATED SUBQUERY] — Re-scans customer orders per row:
+--   SELECT o.order_id, o.customer_id, o.order_amount_inr
+--   FROM shop_orders o
+--   WHERE o.order_amount_inr > (
+--       SELECT AVG(o2.order_amount_inr)
+--       FROM shop_orders o2
+--       WHERE o2.customer_id = o.customer_id
+--   );
+--
+-- [FAST SINGLE-PASS WINDOW REWRITE] (2,585 orders / Rs 12,135,178.00):
+WITH order_with_cust_avg AS (
+    SELECT
+        order_id,
+        customer_id,
+        order_date,
+        order_amount_inr,
+        AVG(order_amount_inr) OVER (PARTITION BY customer_id) AS customer_avg_inr
+    FROM shop_orders
+)
+SELECT
+    COUNT(*)                         AS above_avg_order_count,
+    ROUND(SUM(order_amount_inr), 2)  AS above_avg_total_inr
+FROM order_with_cust_avg
+WHERE order_amount_inr > customer_avg_inr;
+
+
 -- =====================================================================
 -- STAFF STRETCH DRILLS — Reference Solutions (P1-P3)
 -- =====================================================================

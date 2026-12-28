@@ -35,8 +35,35 @@
     ],
     "covering_open_queue": [
       "SEARCH helpdesk_tickets USING COVERING INDEX idx_tkt_status_created_id (ticket_status=?)"
+    ],
+    "or_unindexed_vs_union_all_or": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH shop_orders USING INDEX idx_orders_payment_method (payment_method=?)",
+      "INDEX 2",
+      "SEARCH shop_orders USING INDEX idx_orders_status (order_status=?)"
+    ],
+    "or_unindexed_vs_union_all_union": [
+      "COMPOUND QUERY",
+      "LEFT-MOST SUBQUERY",
+      "SEARCH shop_orders USING INDEX idx_orders_payment_method (payment_method=?)",
+      "UNION ALL",
+      "SEARCH shop_orders USING INDEX idx_orders_status (order_status=?)"
+    ],
+    "fd8_correlated_subquery": [
+      "SCAN o",
+      "CORRELATED SCALAR SUBQUERY 1",
+      "SEARCH o2 USING COVERING INDEX idx_orders_cust_amt (customer_id=?)"
+    ],
+    "fd8_window_rewrite": [
+      "CO-ROUTINE x",
+      "CO-ROUTINE (subquery-3)",
+      "SCAN shop_orders USING INDEX idx_orders_cust_amt",
+      "SCAN (subquery-3)",
+      "SCAN x"
     ]
   },
+  "or_vs_union_all_row_count": 2851,
   "fd1_2026_ytd": {
     "orders_2026": 2451,
     "revenue_2026_inr": 7536095.0
@@ -454,13 +481,268 @@
       }
     ]
   },
+  "fd6_scd2_point_in_time": {
+    "row_count": 13,
+    "ord_003254_check": {
+      "order_id": "ORD-003254",
+      "customer_id": "CUST-00718",
+      "order_date": "2025-09-21",
+      "order_amount_inr": 6898.0,
+      "current_tier_snapshot": "Platinum",
+      "tier_at_checkout_scd2": "Gold"
+    },
+    "rows": [
+      {
+        "order_id": "ORD-005132",
+        "customer_id": "CUST-00718",
+        "order_date": "2024-01-31",
+        "order_amount_inr": 2298.0,
+        "current_tier_snapshot": "Platinum",
+        "tier_at_checkout_scd2": "Gold"
+      },
+      {
+        "order_id": "ORD-000899",
+        "customer_id": "CUST-00718",
+        "order_date": "2024-06-07",
+        "order_amount_inr": 1319.0,
+        "current_tier_snapshot": "Platinum",
+        "tier_at_checkout_scd2": "Gold"
+      },
+      {
+        "order_id": "ORD-000496",
+        "customer_id": "CUST-00718",
+        "order_date": "2024-09-03",
+        "order_amount_inr": 889.0,
+        "current_tier_snapshot": "Platinum",
+        "tier_at_checkout_scd2": "Gold"
+      },
+      {
+        "order_id": "ORD-003254",
+        "customer_id": "CUST-00718",
+        "order_date": "2025-09-21",
+        "order_amount_inr": 6898.0,
+        "current_tier_snapshot": "Platinum",
+        "tier_at_checkout_scd2": "Gold"
+      },
+      {
+        "order_id": "ORD-002684",
+        "customer_id": "CUST-00718",
+        "order_date": "2026-07-19",
+        "order_amount_inr": 369.0,
+        "current_tier_snapshot": "Platinum",
+        "tier_at_checkout_scd2": "Platinum"
+      },
+      {
+        "order_id": "ORD-005553",
+        "customer_id": "CUST-01893",
+        "order_date": "2025-04-08",
+        "order_amount_inr": 709.0,
+        "current_tier_snapshot": "Gold",
+        "tier_at_checkout_scd2": "Silver"
+      },
+      {
+        "order_id": "ORD-004352",
+        "customer_id": "CUST-01893",
+        "order_date": "2025-06-14",
+        "order_amount_inr": 9437.0,
+        "current_tier_snapshot": "Gold",
+        "tier_at_checkout_scd2": "Silver"
+      },
+      {
+        "order_id": "ORD-001012",
+        "customer_id": "CUST-01893",
+        "order_date": "2025-08-05",
+        "order_amount_inr": 4747.0,
+        "current_tier_snapshot": "Gold",
+        "tier_at_checkout_scd2": "Silver"
+      },
+      {
+        "order_id": "ORD-005140",
+        "customer_id": "CUST-01893",
+        "order_date": "2025-08-08",
+        "order_amount_inr": 1488.0,
+        "current_tier_snapshot": "Gold",
+        "tier_at_checkout_scd2": "Silver"
+      },
+      {
+        "order_id": "ORD-002517",
+        "customer_id": "CUST-01893",
+        "order_date": "2025-12-02",
+        "order_amount_inr": 3219.0,
+        "current_tier_snapshot": "Gold",
+        "tier_at_checkout_scd2": "Silver"
+      },
+      {
+        "order_id": "ORD-003316",
+        "customer_id": "CUST-01893",
+        "order_date": "2026-02-20",
+        "order_amount_inr": 649.0,
+        "current_tier_snapshot": "Gold",
+        "tier_at_checkout_scd2": "Gold"
+      },
+      {
+        "order_id": "ORD-003802",
+        "customer_id": "CUST-01893",
+        "order_date": "2026-03-22",
+        "order_amount_inr": 3278.0,
+        "current_tier_snapshot": "Gold",
+        "tier_at_checkout_scd2": "Gold"
+      },
+      {
+        "order_id": "ORD-002496",
+        "customer_id": "CUST-01893",
+        "order_date": "2026-08-26",
+        "order_amount_inr": 539.0,
+        "current_tier_snapshot": "Gold",
+        "tier_at_checkout_scd2": "Gold"
+      }
+    ]
+  },
+  "fd8_window_vs_correlated": {
+    "summary": {
+      "above_avg_order_count": 2585,
+      "above_avg_total_inr": 12135178.0
+    },
+    "matches_correlated": true,
+    "top5_above_customer_avg": [
+      {
+        "order_id": "ORD-002833",
+        "customer_id": "CUST-00845",
+        "order_date": "2026-10-25",
+        "order_amount_inr": 16366.0,
+        "customer_avg_inr": 3972.2,
+        "delta_above_avg_inr": 12393.8
+      },
+      {
+        "order_id": "ORD-005083",
+        "customer_id": "CUST-00424",
+        "order_date": "2026-04-21",
+        "order_amount_inr": 16073.0,
+        "customer_avg_inr": 4339.17,
+        "delta_above_avg_inr": 11733.83
+      },
+      {
+        "order_id": "ORD-002334",
+        "customer_id": "CUST-00549",
+        "order_date": "2026-11-08",
+        "order_amount_inr": 17624.0,
+        "customer_avg_inr": 6210.67,
+        "delta_above_avg_inr": 11413.33
+      },
+      {
+        "order_id": "ORD-004310",
+        "customer_id": "CUST-01328",
+        "order_date": "2026-08-07",
+        "order_amount_inr": 16786.0,
+        "customer_avg_inr": 6100.0,
+        "delta_above_avg_inr": 10686.0
+      },
+      {
+        "order_id": "ORD-000692",
+        "customer_id": "CUST-01018",
+        "order_date": "2024-01-26",
+        "order_amount_inr": 15267.0,
+        "customer_avg_inr": 4634.83,
+        "delta_above_avg_inr": 10632.17
+      }
+    ]
+  },
   "stretch_drills": {
     "P1_retained_2025_2026_customers": 974,
+    "P1_top5_sample": [
+      {
+        "customer_id": "CUST-00310",
+        "orders_2025": 5,
+        "orders_2026": 4
+      },
+      {
+        "customer_id": "CUST-01369",
+        "orders_2025": 2,
+        "orders_2026": 7
+      },
+      {
+        "customer_id": "CUST-00095",
+        "orders_2025": 4,
+        "orders_2026": 4
+      },
+      {
+        "customer_id": "CUST-00447",
+        "orders_2025": 2,
+        "orders_2026": 6
+      },
+      {
+        "customer_id": "CUST-00575",
+        "orders_2025": 3,
+        "orders_2026": 5
+      }
+    ],
     "P2_same_day_repeat_orders": {
       "pair_count": 10,
       "total_orders": 20,
       "total_inr": 66142.0
     },
+    "P2_full_rows": [
+      {
+        "customer_id": "CUST-00500",
+        "order_date": "2024-03-05",
+        "orders_that_day": 2,
+        "day_inr": 5296.0
+      },
+      {
+        "customer_id": "CUST-00106",
+        "order_date": "2024-06-01",
+        "orders_that_day": 2,
+        "day_inr": 3258.0
+      },
+      {
+        "customer_id": "CUST-01790",
+        "order_date": "2025-05-13",
+        "orders_that_day": 2,
+        "day_inr": 2967.0
+      },
+      {
+        "customer_id": "CUST-01579",
+        "order_date": "2025-07-28",
+        "orders_that_day": 2,
+        "day_inr": 4486.0
+      },
+      {
+        "customer_id": "CUST-00555",
+        "order_date": "2025-11-07",
+        "orders_that_day": 2,
+        "day_inr": 5218.0
+      },
+      {
+        "customer_id": "CUST-01182",
+        "order_date": "2026-05-03",
+        "orders_that_day": 2,
+        "day_inr": 3858.0
+      },
+      {
+        "customer_id": "CUST-01184",
+        "order_date": "2026-05-31",
+        "orders_that_day": 2,
+        "day_inr": 17392.0
+      },
+      {
+        "customer_id": "CUST-01933",
+        "order_date": "2026-07-13",
+        "orders_that_day": 2,
+        "day_inr": 3816.0
+      },
+      {
+        "customer_id": "CUST-00676",
+        "order_date": "2026-09-10",
+        "orders_that_day": 2,
+        "day_inr": 8485.0
+      },
+      {
+        "customer_id": "CUST-00401",
+        "order_date": "2026-09-26",
+        "orders_that_day": 2,
+        "day_inr": 11366.0
+      }
+    ],
     "P3_silent_dates_dec_2026": [
       "2026-12-11",
       "2026-12-18",

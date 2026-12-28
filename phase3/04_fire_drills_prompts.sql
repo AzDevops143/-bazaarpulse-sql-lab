@@ -83,6 +83,53 @@ USE bazaarpulse_lab;
 
 
 
+-- ---------------------------------------------------------------------
+-- FIRE DRILL 6 (P1): "VIP Tier Upgrade Rewrote Last Year's Report!"
+-- PagerDuty Alert:
+--   Finance noticed ORD-003254 (placed 2025-09-21 by CUST-00718) suddenly
+--   jumped from Gold to Platinum revenue after CUST-00718 upgraded on
+--   2025-10-01. Using customer_tier_history (SCD Type 2, see
+--   phase3/06_scd2_outbox_views.sql), write a point-in-time join showing
+--   both the wrong current tier and the exact tier held at checkout for
+--   CUST-00718 and CUST-01893.
+-- Hint:
+--   Use half-open interval logic:
+--   o.order_date >= h.valid_from AND (h.valid_to IS NULL OR o.order_date < h.valid_to).
+-- ---------------------------------------------------------------------
+-- Write your query below:
+
+
+
+-- ---------------------------------------------------------------------
+-- FIRE DRILL 7 (P0): "Bulk Ticket Cleanup Locked the Whole Support App!"
+-- PagerDuty Alert:
+--   An analyst ran a single UPDATE helpdesk_tickets SET ticket_status =
+--   'CLOSED' WHERE created_at < '2024-06-01' without a PK limit — holding
+--   InnoDB next-key/gap locks for 14 seconds and stalling live agents.
+--   Design a safe chunked PK batch UPDATE pattern (500 rows per batch).
+-- Hint:
+--   Walk forward using ticket_id PK ranges in short committed batches
+--   (e.g., WHERE ticket_id > last_id ORDER BY ticket_id LIMIT 500).
+-- ---------------------------------------------------------------------
+-- Write your chunked update pattern / pseudocode comment below:
+
+
+
+-- ---------------------------------------------------------------------
+-- FIRE DRILL 8 (P1): "Correlated Subquery Timeout on Big-Ticket Audit"
+-- PagerDuty Alert:
+--   Fraud ops wants every order strictly above its OWN customer's average
+--   order amount (order_amount_inr > customer_avg_inr). The legacy query
+--   uses a correlated subquery executing once per row. Rewrite it as a
+--   single-pass window query (AVG() OVER (PARTITION BY customer_id)) and
+--   report exact qualifying order count + total INR!
+-- Hint:
+--   Compute customer_avg_inr inside a CTE, then filter outside.
+-- ---------------------------------------------------------------------
+-- Write your query below:
+
+
+
 -- =====================================================================
 -- STAFF STRETCH DRILLS (P1-P3) — Unsolved Homework (Checksums Only)
 -- =====================================================================
