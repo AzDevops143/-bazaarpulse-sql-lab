@@ -33,16 +33,24 @@ Built for practicing real-world SQL foundations — relational keys, `NULL` sema
 ├── phase2/
 │   ├── 01_war_room_prompts.sql  # Phase 2: 5 Brutal FDE War Rooms + W1–W3 stretch prompts
 │   └── 02_war_room_solutions.sql# Phase 2: MySQL 8 JOIN/CTE/Window solutions + naive traps
+├── phase3/
+│   ├── 01_indexes_explain.sql   # Phase 3: SARGability, Leftmost Prefix, Covering & EXPLAIN
+│   ├── 02_data_quality_gates.sql# Phase 3: Automated DQ-01..DQ-12 invariant & warning gates
+│   ├── 03_transactions_locking.sql # Phase 3: refund_ledger, FOR UPDATE, isolation & deadlocks
+│   ├── 04_fire_drills_prompts.sql  # Phase 3: 5 PagerDuty Fire Drills + P1–P3 stretch prompts
+│   └── 05_fire_drills_solutions.sql# Phase 3: Recursive CTE, cohorts, JSON recon & keyset paging
 ├── scripts/
 │   ├── generate_data.py         # Reproducible stdlib-only generator (seed: 20261227)
 │   ├── verify_queries.py        # Phase 1 schema, seed-consistency & query verification
 │   ├── export_extended_stats.py # Extended stats exporter for handbook deep dives
-│   └── verify_phase2.py         # Phase 2 JOIN/CTE/Window verifier & JSON snapshot
+│   ├── verify_phase2.py         # Phase 2 JOIN/CTE/Window verifier & JSON snapshot
+│   └── verify_phase3.py         # Phase 3 EXPLAIN/DQ/CTE/JSON/Keyset verifier & snapshot
 ├── docs/
 │   ├── SCHEMA.md                # Data dictionary & Mermaid ER diagram
 │   ├── verified_results.json    # Phase 1 exact verified counts & query outputs
 │   ├── extended_verified_stats.json # Deep-dive trace & trap proof snapshots
-│   └── phase2_verified_results.json # Phase 2 exact verified outputs (War Rooms + W1–W3)
+│   ├── phase2_verified_results.json # Phase 2 exact verified outputs (War Rooms + W1–W3)
+│   └── phase3_verified_results.json # Phase 3 exact verified outputs (Fire Drills + P1–P3)
 └── README.md
 ```
 

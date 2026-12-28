@@ -1,0 +1,471 @@
+{
+  "dataset_name": "BazaarPulse Support Lab \u2014 Phase 3",
+  "repo_url": "https://github.com/AzDevops143/-bazaarpulse-sql-lab",
+  "seed": 20261227,
+  "table_row_counts": {
+    "customers": 2000,
+    "shop_orders": 6000,
+    "order_items": 9000,
+    "policy_rules": 12,
+    "helpdesk_tickets": 4500,
+    "defect_tags": 6000,
+    "ticket_qa_reviews": 3500
+  },
+  "explain_query_plans_sqlite": {
+    "non_sargable_year_order_date": [
+      "SCAN shop_orders USING COVERING INDEX idx_orders_date_amt"
+    ],
+    "sargable_range_order_date": [
+      "SEARCH shop_orders USING COVERING INDEX idx_orders_date_amt (order_date>? AND order_date<?)"
+    ],
+    "non_sargable_lower_email": [
+      "SCAN customers"
+    ],
+    "sargable_direct_email": [
+      "SEARCH customers USING INDEX sqlite_autoindex_customers_2 (email_id=?)"
+    ],
+    "leading_wildcard_like": [
+      "SCAN helpdesk_tickets"
+    ],
+    "leftmost_prefix_with_city": [
+      "SEARCH customers USING INDEX idx_cust_city_signup (city=? AND signup_date>?)"
+    ],
+    "leftmost_prefix_missing_city": [
+      "SCAN customers"
+    ],
+    "covering_open_queue": [
+      "SEARCH helpdesk_tickets USING COVERING INDEX idx_tkt_status_created_id (ticket_status=?)"
+    ]
+  },
+  "fd1_2026_ytd": {
+    "orders_2026": 2451,
+    "revenue_2026_inr": 7536095.0
+  },
+  "data_quality_gates": {
+    "gates": [
+      {
+        "gate_code": "DQ-01",
+        "gate_name": "Duplicate customer email_id",
+        "severity": "HARD_FAIL",
+        "actual_count": 0,
+        "status": "PASS"
+      },
+      {
+        "gate_code": "DQ-02",
+        "gate_name": "Order amount != SUM(order_items)",
+        "severity": "HARD_FAIL",
+        "actual_count": 0,
+        "status": "PASS"
+      },
+      {
+        "gate_code": "DQ-03",
+        "gate_name": "Non-positive order_amount_inr (<= 0)",
+        "severity": "HARD_FAIL",
+        "actual_count": 0,
+        "status": "PASS"
+      },
+      {
+        "gate_code": "DQ-04",
+        "gate_name": "delivery_date < order_date",
+        "severity": "HARD_FAIL",
+        "actual_count": 0,
+        "status": "PASS"
+      },
+      {
+        "gate_code": "DQ-05",
+        "gate_name": "resolved_at < created_at",
+        "severity": "HARD_FAIL",
+        "actual_count": 0,
+        "status": "PASS"
+      },
+      {
+        "gate_code": "DQ-06",
+        "gate_name": "ticket.customer_id != order.customer_id",
+        "severity": "HARD_FAIL",
+        "actual_count": 0,
+        "status": "PASS"
+      },
+      {
+        "gate_code": "DQ-07",
+        "gate_name": "Customers with NULL phone_number",
+        "severity": "WARN",
+        "actual_count": 110,
+        "status": "WARN"
+      },
+      {
+        "gate_code": "DQ-08",
+        "gate_name": "Orders with NULL delivery_date",
+        "severity": "WARN",
+        "actual_count": 1444,
+        "status": "WARN"
+      },
+      {
+        "gate_code": "DQ-09",
+        "gate_name": "Rule-triggered reviews with NULL resolved_at",
+        "severity": "WARN",
+        "actual_count": 607,
+        "status": "WARN"
+      },
+      {
+        "gate_code": "DQ-10",
+        "gate_name": "Ghost inactive policy fires (POL-010)",
+        "severity": "WARN",
+        "actual_count": 217,
+        "status": "WARN"
+      },
+      {
+        "gate_code": "DQ-11",
+        "gate_name": "Pre-delivery first tickets (< 0d)",
+        "severity": "WARN",
+        "actual_count": 802,
+        "status": "WARN"
+      },
+      {
+        "gate_code": "DQ-12",
+        "gate_name": "Extreme post-delivery outliers (> 365d)",
+        "severity": "WARN",
+        "actual_count": 7,
+        "status": "WARN"
+      }
+    ],
+    "hard_fail_violations": 0,
+    "max_post_delivery_outlier_days": 910.08
+  },
+  "fd3_calendar_and_cohorts": {
+    "calendar_range": "2026-12-01..2026-12-21",
+    "total_days": 21,
+    "active_days": 17,
+    "zero_ticket_days_count": 4,
+    "zero_ticket_dates": [
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-21"
+    ],
+    "total_tickets_in_window": 67,
+    "daily_series": [
+      {
+        "ticket_date": "2026-12-01",
+        "ticket_cnt": 5
+      },
+      {
+        "ticket_date": "2026-12-02",
+        "ticket_cnt": 6
+      },
+      {
+        "ticket_date": "2026-12-03",
+        "ticket_cnt": 2
+      },
+      {
+        "ticket_date": "2026-12-04",
+        "ticket_cnt": 5
+      },
+      {
+        "ticket_date": "2026-12-05",
+        "ticket_cnt": 1
+      },
+      {
+        "ticket_date": "2026-12-06",
+        "ticket_cnt": 1
+      },
+      {
+        "ticket_date": "2026-12-07",
+        "ticket_cnt": 3
+      },
+      {
+        "ticket_date": "2026-12-08",
+        "ticket_cnt": 3
+      },
+      {
+        "ticket_date": "2026-12-09",
+        "ticket_cnt": 2
+      },
+      {
+        "ticket_date": "2026-12-10",
+        "ticket_cnt": 3
+      },
+      {
+        "ticket_date": "2026-12-11",
+        "ticket_cnt": 0
+      },
+      {
+        "ticket_date": "2026-12-12",
+        "ticket_cnt": 2
+      },
+      {
+        "ticket_date": "2026-12-13",
+        "ticket_cnt": 4
+      },
+      {
+        "ticket_date": "2026-12-14",
+        "ticket_cnt": 1
+      },
+      {
+        "ticket_date": "2026-12-15",
+        "ticket_cnt": 1
+      },
+      {
+        "ticket_date": "2026-12-16",
+        "ticket_cnt": 2
+      },
+      {
+        "ticket_date": "2026-12-17",
+        "ticket_cnt": 2
+      },
+      {
+        "ticket_date": "2026-12-18",
+        "ticket_cnt": 0
+      },
+      {
+        "ticket_date": "2026-12-19",
+        "ticket_cnt": 0
+      },
+      {
+        "ticket_date": "2026-12-20",
+        "ticket_cnt": 24
+      },
+      {
+        "ticket_date": "2026-12-21",
+        "ticket_cnt": 0
+      }
+    ],
+    "cohort_retention_2024_h1": [
+      {
+        "cohort_ym": "2024-01",
+        "m0_customers": 80,
+        "m1_customers": 2,
+        "m1_pct": 2.5,
+        "m2_customers": 13,
+        "m2_pct": 16.3,
+        "m3_customers": 3,
+        "m3_pct": 3.8
+      },
+      {
+        "cohort_ym": "2024-02",
+        "m0_customers": 55,
+        "m1_customers": 5,
+        "m1_pct": 9.1,
+        "m2_customers": 4,
+        "m2_pct": 7.3,
+        "m3_customers": 3,
+        "m3_pct": 5.5
+      },
+      {
+        "cohort_ym": "2024-03",
+        "m0_customers": 77,
+        "m1_customers": 5,
+        "m1_pct": 6.5,
+        "m2_customers": 7,
+        "m2_pct": 9.1,
+        "m3_customers": 6,
+        "m3_pct": 7.8
+      },
+      {
+        "cohort_ym": "2024-04",
+        "m0_customers": 75,
+        "m1_customers": 5,
+        "m1_pct": 6.7,
+        "m2_customers": 4,
+        "m2_pct": 5.3,
+        "m3_customers": 4,
+        "m3_pct": 5.3
+      },
+      {
+        "cohort_ym": "2024-05",
+        "m0_customers": 74,
+        "m1_customers": 6,
+        "m1_pct": 8.1,
+        "m2_customers": 9,
+        "m2_pct": 12.2,
+        "m3_customers": 8,
+        "m3_pct": 10.8
+      },
+      {
+        "cohort_ym": "2024-06",
+        "m0_customers": 55,
+        "m1_customers": 5,
+        "m1_pct": 9.1,
+        "m2_customers": 2,
+        "m2_pct": 3.6,
+        "m3_customers": 6,
+        "m3_pct": 10.9
+      }
+    ]
+  },
+  "fd4_json_webhook_recon": {
+    "webhook_count": 8,
+    "status_counts": {
+      "MATCHED": 5,
+      "AMOUNT_MISMATCH": 1,
+      "FAILED_PAYMENT": 1,
+      "MISSING_ORDER": 1
+    },
+    "rows": [
+      {
+        "order_id": "ORD-000001",
+        "payment_id": "pay_BP0001",
+        "method": "upi",
+        "webhook_status": "captured",
+        "webhook_inr": 969.0,
+        "order_inr": 969.0,
+        "recon_status": "MATCHED"
+      },
+      {
+        "order_id": "ORD-000002",
+        "payment_id": "pay_BP0002",
+        "method": "card",
+        "webhook_status": "captured",
+        "webhook_inr": 3807.0,
+        "order_inr": 3807.0,
+        "recon_status": "MATCHED"
+      },
+      {
+        "order_id": "ORD-000003",
+        "payment_id": "pay_BP0003",
+        "method": "upi",
+        "webhook_status": "captured",
+        "webhook_inr": 2618.0,
+        "order_inr": 2618.0,
+        "recon_status": "MATCHED"
+      },
+      {
+        "order_id": "ORD-000004",
+        "payment_id": "pay_BP0004",
+        "method": "upi",
+        "webhook_status": "captured",
+        "webhook_inr": 5847.0,
+        "order_inr": 5847.0,
+        "recon_status": "MATCHED"
+      },
+      {
+        "order_id": "ORD-000005",
+        "payment_id": "pay_BP0005",
+        "method": "upi",
+        "webhook_status": "captured",
+        "webhook_inr": 1779.0,
+        "order_inr": 1879.0,
+        "recon_status": "AMOUNT_MISMATCH"
+      },
+      {
+        "order_id": "ORD-003254",
+        "payment_id": "pay_BP3254",
+        "method": "card",
+        "webhook_status": "captured",
+        "webhook_inr": 6898.0,
+        "order_inr": 6898.0,
+        "recon_status": "MATCHED"
+      },
+      {
+        "order_id": "ORD-000012",
+        "payment_id": "pay_BP0012",
+        "method": "upi",
+        "webhook_status": "failed",
+        "webhook_inr": 1499.0,
+        "order_inr": 4838.0,
+        "recon_status": "FAILED_PAYMENT"
+      },
+      {
+        "order_id": "ORD-999999",
+        "payment_id": "pay_BP9999",
+        "method": "upi",
+        "webhook_status": "captured",
+        "webhook_inr": 2500.0,
+        "order_inr": null,
+        "recon_status": "MISSING_ORDER"
+      }
+    ]
+  },
+  "fd5_keyset_vs_offset": {
+    "cursor_row_20": {
+      "ticket_id": "TKT-003541",
+      "created_at": "2026-12-20 03:36:00"
+    },
+    "page3_exact_match": true,
+    "page3_rows": [
+      {
+        "ticket_id": "TKT-003575",
+        "order_id": "ORD-000013",
+        "channel": "EMAIL",
+        "priority": "HIGH",
+        "created_at": "2026-12-20 02:52:00"
+      },
+      {
+        "ticket_id": "TKT-003843",
+        "order_id": "ORD-004597",
+        "channel": "APP_CHAT",
+        "priority": "URGENT",
+        "created_at": "2026-12-20 01:53:00"
+      },
+      {
+        "ticket_id": "TKT-004254",
+        "order_id": "ORD-000411",
+        "channel": "WHATSAPP",
+        "priority": "MEDIUM",
+        "created_at": "2026-12-20 01:02:00"
+      },
+      {
+        "ticket_id": "TKT-004300",
+        "order_id": "ORD-003279",
+        "channel": "WHATSAPP",
+        "priority": "HIGH",
+        "created_at": "2026-12-20 00:23:00"
+      },
+      {
+        "ticket_id": "TKT-001751",
+        "order_id": "ORD-002400",
+        "channel": "EMAIL",
+        "priority": "MEDIUM",
+        "created_at": "2026-12-10 08:25:00"
+      },
+      {
+        "ticket_id": "TKT-002740",
+        "order_id": "ORD-004141",
+        "channel": "APP_CHAT",
+        "priority": "HIGH",
+        "created_at": "2026-12-07 10:33:00"
+      },
+      {
+        "ticket_id": "TKT-000052",
+        "order_id": "ORD-001556",
+        "channel": "WHATSAPP",
+        "priority": "HIGH",
+        "created_at": "2026-11-30 10:09:00"
+      },
+      {
+        "ticket_id": "TKT-000933",
+        "order_id": "ORD-002907",
+        "channel": "EMAIL",
+        "priority": "MEDIUM",
+        "created_at": "2026-11-30 08:34:00"
+      },
+      {
+        "ticket_id": "TKT-003794",
+        "order_id": "ORD-001806",
+        "channel": "PHONE",
+        "priority": "LOW",
+        "created_at": "2026-11-29 09:28:00"
+      },
+      {
+        "ticket_id": "TKT-004206",
+        "order_id": "ORD-002872",
+        "channel": "WHATSAPP",
+        "priority": "HIGH",
+        "created_at": "2026-11-28 19:49:00"
+      }
+    ]
+  },
+  "stretch_drills": {
+    "P1_retained_2025_2026_customers": 974,
+    "P2_same_day_repeat_orders": {
+      "pair_count": 10,
+      "total_orders": 20,
+      "total_inr": 66142.0
+    },
+    "P3_silent_dates_dec_2026": [
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-21"
+    ]
+  }
+}
