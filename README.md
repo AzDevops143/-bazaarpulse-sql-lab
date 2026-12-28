@@ -44,20 +44,25 @@ Built for practicing real-world SQL foundations — relational keys, `NULL` sema
 │   ├── 01_zero_downtime_and_pitr.sql # Phase 4: Online DDL, Expand-and-Contract, gh-ost & PITR
 │   ├── 02_star_schema_olap_merge.sql # Phase 4: Star Schema DDL + idempotent ON DUPLICATE KEY MERGE
 │   └── 03_staff_war_rooms.sql        # Phase 4: Staff/Principal War Rooms (SD1–SD3)
+├── interview_bank/
+│   ├── 01_30_graded_drills_prompts.sql   # 30 graded SQL drills (Q01–Q30) prompts + hints
+│   └── 02_30_graded_drills_solutions.sql # Verified MySQL 8 solutions for Q01–Q30
 ├── scripts/
 │   ├── generate_data.py         # Reproducible stdlib-only generator (seed: 20261227)
 │   ├── verify_queries.py        # Phase 1 schema, seed-consistency & query verification
 │   ├── export_extended_stats.py # Extended stats exporter for handbook deep dives
 │   ├── verify_phase2.py         # Phase 2 JOIN/CTE/Window verifier & JSON snapshot
 │   ├── verify_phase3.py         # Phase 3 EXPLAIN/DQ/CTE/JSON/Keyset verifier & snapshot
-│   └── verify_phase4.py         # Phase 4 Star Schema, idempotent MERGE & chunk verifier
+│   ├── verify_phase4.py         # Phase 4 Star Schema, idempotent MERGE & chunk verifier
+│   └── verify_interview_bank.py # 30-drill Q01–Q30 + SD4/SD5 verifier & JSON snapshot
 ├── docs/
 │   ├── SCHEMA.md                # Data dictionary & Mermaid ER diagram
 │   ├── verified_results.json    # Phase 1 exact verified counts & query outputs
 │   ├── extended_verified_stats.json # Deep-dive trace & trap proof snapshots
 │   ├── phase2_verified_results.json # Phase 2 exact verified outputs (War Rooms + W1–W3)
 │   ├── phase3_verified_results.json # Phase 3 exact verified outputs (Fire Drills + P1–P3)
-│   └── phase4_verified_results.json # Phase 4 exact verified outputs (Star Schema + SD1–SD3)
+│   ├── phase4_verified_results.json # Phase 4 exact verified outputs (Star Schema + SD1–SD3)
+│   └── interview_bank_verified.json # Verified outputs for all 30 drills (Q01–Q30) + SD4/SD5
 └── README.md
 ```
 
