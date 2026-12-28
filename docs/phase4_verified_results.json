@@ -1,0 +1,164 @@
+{
+  "dataset_name": "BazaarPulse Support Lab \u2014 Phase 4",
+  "repo_url": "https://github.com/AzDevops143/-bazaarpulse-sql-lab",
+  "seed": 20261227,
+  "idempotent_merge_check": {
+    "run_1": {
+      "dim_customers_rows": 2000,
+      "dim_date_rows": 1048,
+      "fact_orders_rows": 6000,
+      "active_ordering_customers": 1850,
+      "distinct_cities": 10,
+      "total_inr": 18118148.0
+    },
+    "run_2": {
+      "dim_customers_rows": 2000,
+      "dim_date_rows": 1048,
+      "fact_orders_rows": 6000,
+      "active_ordering_customers": 1850,
+      "distinct_cities": 10,
+      "total_inr": 18118148.0
+    },
+    "idempotent_exact_match": true
+  },
+  "expand_contract_tier_code_dist": [
+    {
+      "loyalty_tier": "Standard",
+      "tier_code": "STD",
+      "customer_count": 852
+    },
+    {
+      "loyalty_tier": "Silver",
+      "tier_code": "SLV",
+      "customer_count": 592
+    },
+    {
+      "loyalty_tier": "Gold",
+      "tier_code": "GLD",
+      "customer_count": 402
+    },
+    {
+      "loyalty_tier": "Platinum",
+      "tier_code": "PLT",
+      "customer_count": 154
+    }
+  ],
+  "sd2_backfill_chunks_1000": [
+    {
+      "chunk_no": 1,
+      "rows_in_chunk": 1000,
+      "start_order_id": "ORD-000001",
+      "end_order_id": "ORD-001000",
+      "chunk_inr": 3073508.0
+    },
+    {
+      "chunk_no": 2,
+      "rows_in_chunk": 1000,
+      "start_order_id": "ORD-001001",
+      "end_order_id": "ORD-002000",
+      "chunk_inr": 2918713.0
+    },
+    {
+      "chunk_no": 3,
+      "rows_in_chunk": 1000,
+      "start_order_id": "ORD-002001",
+      "end_order_id": "ORD-003000",
+      "chunk_inr": 2976182.0
+    },
+    {
+      "chunk_no": 4,
+      "rows_in_chunk": 1000,
+      "start_order_id": "ORD-003001",
+      "end_order_id": "ORD-004000",
+      "chunk_inr": 3020053.0
+    },
+    {
+      "chunk_no": 5,
+      "rows_in_chunk": 1000,
+      "start_order_id": "ORD-004001",
+      "end_order_id": "ORD-005000",
+      "chunk_inr": 3073150.0
+    },
+    {
+      "chunk_no": 6,
+      "rows_in_chunk": 1000,
+      "start_order_id": "ORD-005001",
+      "end_order_id": "ORD-006000",
+      "chunk_inr": 3056542.0
+    }
+  ],
+  "sd3_city_olap_rollup": [
+    {
+      "city": "Bengaluru",
+      "fact_orders": 1147,
+      "active_customers": 343,
+      "total_inr": 3450705.0
+    },
+    {
+      "city": "Mumbai",
+      "fact_orders": 987,
+      "active_customers": 287,
+      "total_inr": 3035821.0
+    },
+    {
+      "city": "Delhi NCR",
+      "fact_orders": 826,
+      "active_customers": 249,
+      "total_inr": 2430120.0
+    },
+    {
+      "city": "Hyderabad",
+      "fact_orders": 696,
+      "active_customers": 228,
+      "total_inr": 2151883.0
+    },
+    {
+      "city": "Chennai",
+      "fact_orders": 534,
+      "active_customers": 175,
+      "total_inr": 1711013.0
+    },
+    {
+      "city": "Pune",
+      "fact_orders": 549,
+      "active_customers": 183,
+      "total_inr": 1574570.0
+    },
+    {
+      "city": "Kolkata",
+      "fact_orders": 432,
+      "active_customers": 137,
+      "total_inr": 1260734.0
+    },
+    {
+      "city": "Kochi",
+      "fact_orders": 293,
+      "active_customers": 89,
+      "total_inr": 895086.0
+    },
+    {
+      "city": "Jaipur",
+      "fact_orders": 288,
+      "active_customers": 86,
+      "total_inr": 852038.0
+    },
+    {
+      "city": "Ahmedabad",
+      "fact_orders": 248,
+      "active_customers": 73,
+      "total_inr": 756178.0
+    }
+  ],
+  "weekend_vs_weekday_split": [
+    {
+      "day_type": "Weekday",
+      "order_count": 4292,
+      "total_inr": 12951957.0
+    },
+    {
+      "day_type": "Weekend",
+      "order_count": 1708,
+      "total_inr": 5166191.0
+    }
+  ]
+}
