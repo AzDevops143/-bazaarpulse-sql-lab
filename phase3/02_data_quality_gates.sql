@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 3: Automated Data Quality Gates
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+
 -- Returns structured pass/warn/fail gate counts in one single result set.
 -- =====================================================================

@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 2: Brutal SQL War Rooms (Prompts)
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8
 -- Topics: JOINs, Fan-Out Control, CTEs, CASE WHEN, SLA Date Math,
 --         Window Functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, SUM OVER)

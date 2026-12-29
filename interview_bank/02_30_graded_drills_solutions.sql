@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - 30 Graded SQL Interview Drills (Solutions)
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+
 -- Verified solutions for Q01-Q30 (Easy, Medium, Hard/Principal).
 -- =====================================================================

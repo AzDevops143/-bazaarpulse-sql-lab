@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 3: SCD Type 2, Views, Rollups & Outbox
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+ (InnoDB)
 -- Demonstrates:
 --   1. SCD Type 2 loyalty tier history (point-in-time attribution)

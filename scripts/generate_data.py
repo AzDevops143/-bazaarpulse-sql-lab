@@ -705,7 +705,7 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
 def build_schema_sql() -> str:
     return """-- =====================================================================
 -- BazaarPulse Support Lab - MySQL 8 Relational Schema
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- 100% synthetic Indian D2C marketplace & customer-support dataset
 -- =====================================================================
 

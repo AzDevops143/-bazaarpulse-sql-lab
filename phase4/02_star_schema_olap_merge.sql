@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 4: Star Schema & Idempotent MERGE
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+ (InnoDB)
 -- Implements a clean OLAP Star Schema (dim_customers, dim_date,
 -- fact_orders) populated via idempotent INSERT ... ON DUPLICATE KEY

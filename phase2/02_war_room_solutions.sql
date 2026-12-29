@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 2: Verified War Room Solutions
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8
 -- Includes: Ch 1-3 Core Examples, 5 Brutal War Rooms (+ naive bugs!),
 --           and Reference Solutions for Senior Stretch Cases W1-W3.

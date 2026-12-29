@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 3: Fire Drill Solutions (MySQL 8)
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+
 -- Verified solutions for Fire Drills FD1-FD5 + Stretch Drills P1-P3.
 -- =====================================================================

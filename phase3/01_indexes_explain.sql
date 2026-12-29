@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 3: Indexes, SARGability & EXPLAIN
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+
 -- NOTE: Non-destructive study script. Run EXPLAIN / EXPLAIN ANALYZE in
 --       MySQL Workbench against bazaarpulse_lab.

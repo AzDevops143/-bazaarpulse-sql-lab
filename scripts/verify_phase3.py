@@ -595,7 +595,7 @@ def main() -> None:
 
     payload = {
         "dataset_name": "BazaarPulse Support Lab — Phase 3",
-        "repo_url": "https://github.com/AzDevops143/-bazaarpulse-sql-lab",
+        "repo_url": "https://github.com/AzDevops143/bazaarpulse-sql-lab",
         "seed": 20261227,
         "table_row_counts": counts,
         "explain_query_plans_sqlite": plans,

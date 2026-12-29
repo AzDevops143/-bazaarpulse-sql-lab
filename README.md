@@ -2,7 +2,7 @@
 
 **Author:** Charantej
 
-![MySQL 8.0 CI](https://github.com/AzDevops143/-bazaarpulse-sql-lab/actions/workflows/mysql8-ci.yml/badge.svg)
+![MySQL 8.0 CI](https://github.com/AzDevops143/bazaarpulse-sql-lab/actions/workflows/mysql8-ci.yml/badge.svg)
 ![MySQL 8.0+](https://img.shields.io/badge/MySQL-8.0%2B-00758F?style=flat-square&logo=mysql&logoColor=white)
 ![Rows 31,012](https://img.shields.io/badge/Rows-31%2C012-2563EB?style=flat-square)
 ![Synthetic Data](https://img.shields.io/badge/Data-100%25%20Synthetic-16A34A?style=flat-square)
@@ -16,7 +16,7 @@ Built for practicing real-world SQL foundations — relational keys, `NULL` sema
 ## Repository Layout
 
 ```text
--bazaarpulse-sql-lab/
+bazaarpulse-sql-lab/
 ├── data/                        # 7 normalized UTF-8 CSV files (31,012 rows)
 │   ├── customers.csv            #   2,000 rows
 │   ├── shop_orders.csv          #   6,000 rows

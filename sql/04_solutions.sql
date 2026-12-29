@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Verified Solutions (MySQL 8)
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Includes 4 Chapter 3 Practice Queries + Solutions for Labs 1-6.
 -- =====================================================================
 

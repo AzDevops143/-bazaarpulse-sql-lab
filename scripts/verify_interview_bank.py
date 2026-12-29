@@ -395,7 +395,7 @@ def main() -> None:
 
     payload = {
         "dataset_name": "BazaarPulse Support Lab — 30-Drill Interview Bank",
-        "repo_url": "https://github.com/AzDevops143/-bazaarpulse-sql-lab",
+        "repo_url": "https://github.com/AzDevops143/bazaarpulse-sql-lab",
         "seed": 20261227,
         "total_drills_verified": len(results),
         "drills": results,

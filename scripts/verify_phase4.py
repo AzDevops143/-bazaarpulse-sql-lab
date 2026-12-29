@@ -264,7 +264,7 @@ def main() -> None:
 
     payload = {
         "dataset_name": "BazaarPulse Support Lab — Phase 4",
-        "repo_url": "https://github.com/AzDevops143/-bazaarpulse-sql-lab",
+        "repo_url": "https://github.com/AzDevops143/bazaarpulse-sql-lab",
         "seed": 20261227,
         "idempotent_merge_check": {
             "run_1": run1,

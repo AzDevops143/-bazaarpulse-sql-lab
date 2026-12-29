@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 4: Zero-Downtime Migrations & PITR
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+ (InnoDB)
 -- Topics: Online DDL (INSTANT/INPLACE), Expand-and-Contract dual-write
 --         migration (loyalty_tier -> tier_code), gh-ost cutover, and

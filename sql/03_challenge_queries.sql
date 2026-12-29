@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - 6 SQL Challenge Labs (Prompts Only)
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8
 -- Compare your answers with sql/04_solutions.sql after attempting each!
 -- =====================================================================

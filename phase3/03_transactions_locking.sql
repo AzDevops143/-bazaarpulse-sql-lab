@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 3: Transactions, Locking & Idempotency
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+ (InnoDB)
 -- Demonstrates safe concurrent refunds, idempotency keys, isolation
 -- levels, and deterministic lock ordering to prevent deadlocks.

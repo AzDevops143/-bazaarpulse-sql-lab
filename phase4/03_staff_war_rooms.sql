@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 4: Staff & Principal War Rooms
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+ (InnoDB)
 -- Three architecture-level War Rooms (SD1-SD3) for 6-10 yr FDE/Staff roles.
 -- =====================================================================

@@ -1,6 +1,6 @@
 {
   "dataset_name": "BazaarPulse Support Lab \u2014 Phase 2",
-  "repo_url": "https://github.com/AzDevops143/-bazaarpulse-sql-lab",
+  "repo_url": "https://github.com/AzDevops143/bazaarpulse-sql-lab",
   "seed": 20261227,
   "table_row_counts": {
     "customers": 2000,

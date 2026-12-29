@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - Phase 3: Production Fire Drills (Prompts)
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+
 -- Compare your answers with phase3/05_fire_drills_solutions.sql after
 -- attempting each drill! Staff Stretch Drills P1-P3 have no SQL spoilers.

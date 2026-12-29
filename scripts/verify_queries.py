@@ -410,7 +410,7 @@ def main() -> None:
 
     results = {
         "dataset_name": "BazaarPulse Support Lab",
-        "repo_url": "https://github.com/AzDevops143/-bazaarpulse-sql-lab",
+        "repo_url": "https://github.com/AzDevops143/bazaarpulse-sql-lab",
         "seed": 20261227,
         "integrity_checks": {
             "foreign_key_errors": len(fk_errors),

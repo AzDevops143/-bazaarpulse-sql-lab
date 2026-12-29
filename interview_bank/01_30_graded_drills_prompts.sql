@@ -1,6 +1,6 @@
 -- =====================================================================
 -- BazaarPulse Support Lab - 30 Graded SQL Interview Drills (Prompts)
--- Repo: https://github.com/AzDevops143/-bazaarpulse-sql-lab
+-- Repo: https://github.com/AzDevops143/bazaarpulse-sql-lab
 -- Dialect: MySQL 8.0+
 --   Q01-Q10: Easy   (Single-table, Dates, Strings, NULLs, Aggregates)
 --   Q11-Q20: Medium (JOINs, Anti-joins, Self-joins, CASE WHEN, RFM)
