@@ -69,7 +69,17 @@ bazaarpulse-sql-lab/
 
 ---
 
-## Quick Start (MySQL Workbench)
+## Quick Start (Choose One)
+
+### Option A: 1-Click in Browser (GitHub Codespaces — Zero Install)
+1. Click **`<> Code`** → **`Codespaces`** → **`Create codespace on main`**.
+2. Wait ~60s for `.devcontainer/setup_mysql.sh` to auto-install MySQL and load all **31,012 rows**.
+3. Open the terminal and run:
+   ```bash
+   mysql bazaarpulse_lab
+   ```
+
+### Option B: Local MySQL Workbench (Windows / macOS)
 
 ### Option A — One-Shot SQL Import (Recommended)
 1. Open **MySQL Workbench** and connect to your local **MySQL 8** server.
