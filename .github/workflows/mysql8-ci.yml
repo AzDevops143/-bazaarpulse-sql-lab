@@ -1,0 +1,101 @@
+name: MySQL 8.0 CI Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-sql-and-mysql8:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci_root_password
+          MYSQL_DATABASE: bazaarpulse_lab
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+          --local-infile=1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install MySQL client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mysql-client
+
+      - name: Wait for MySQL 8.0 & verify version
+        run: |
+          for i in $(seq 1 30); do
+            if mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password -e "SELECT VERSION();" 2>/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password -e "SELECT VERSION();"
+
+      - name: Run Python + SQLite integrity & regression suite (Phases 1-4 + Interview Bank)
+        run: |
+          python scripts/verify_queries.py
+          python scripts/verify_phase2.py
+          python scripts/verify_phase3.py
+          python scripts/verify_phase4.py
+          python scripts/verify_interview_bank.py
+
+      - name: Load Phase 1 schema & 31,012-row seed into live MySQL 8.0
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password < sql/01_schema.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password < sql/02_seed_data.sql
+          TOTAL=$(mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password -N -B -e "
+            USE bazaarpulse_lab;
+            SELECT (SELECT COUNT(*) FROM customers)
+                 + (SELECT COUNT(*) FROM shop_orders)
+                 + (SELECT COUNT(*) FROM order_items)
+                 + (SELECT COUNT(*) FROM policy_rules)
+                 + (SELECT COUNT(*) FROM helpdesk_tickets)
+                 + (SELECT COUNT(*) FROM defect_tags)
+                 + (SELECT COUNT(*) FROM ticket_qa_reviews);
+          ")
+          echo "Total loaded rows in MySQL 8.0: $TOTAL"
+          test "$TOTAL" -eq 31012
+
+      - name: Execute Phase 1 & Phase 2 SQL solutions on live MySQL 8.0
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < sql/04_solutions.sql > /dev/null
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase2/02_war_room_solutions.sql > /dev/null
+
+      - name: Execute Phase 3 (Indexes, DQ Gates, Locks, SCD2/Outbox, FD1-FD8) on live MySQL 8.0
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase3/01_indexes_explain.sql > /dev/null
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase3/02_data_quality_gates.sql > /dev/null
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase3/03_transactions_locking.sql > /dev/null
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase3/06_scd2_outbox_views.sql > /dev/null
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase3/05_fire_drills_solutions.sql > /dev/null
+
+      - name: Execute Phase 4 (Online DDL, Idempotent Star Schema MERGE x2, SD1-SD3) on live MySQL 8.0
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase4/01_zero_downtime_and_pitr.sql > /dev/null
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase4/02_star_schema_olap_merge.sql > /dev/null
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase4/02_star_schema_olap_merge.sql > /dev/null
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < phase4/03_staff_war_rooms.sql > /dev/null
+
+      - name: Execute 30 Graded Interview Bank Drills (Q01-Q30) on live MySQL 8.0
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_root_password bazaarpulse_lab < interview_bank/02_30_graded_drills_solutions.sql > /dev/null
+          echo "All 30 graded drills + Phases 1-4 verified cleanly on live MySQL 8.0!"
