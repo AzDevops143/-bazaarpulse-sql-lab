@@ -1,6 +1,6 @@
 {
-  "name": "BazaarPulse MySQL 8 Practice Lab",
-  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "name": "BazaarPulse MySQL 8.0 Practice Lab",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
   "postCreateCommand": "bash .devcontainer/setup_mysql.sh",
   "customizations": {
     "vscode": {
